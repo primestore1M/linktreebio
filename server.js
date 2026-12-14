@@ -30,6 +30,7 @@ const OWNER = (process.env.OWNER_USERNAME || 'sahil').trim().toLowerCase();
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data.db');
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+
 /* ---------------- database: Turso embedded replica or local file ----------------
    Render free tier wipes the local disk on every redeploy, so a plain local
    data.db loses every user (including paid plans). When TURSO_DATABASE_URL +
@@ -78,6 +79,9 @@ function openDatabase() {
       } catch (e) {
         lastErr = e;
         console.error(`Turso connect attempt ${attempt}/4 failed:`, e.message);
+        /* A stale plain-SQLite data.db shipped with the code (or a corrupt
+           replica file) cannot be opened as a replica. Move it aside once
+           and retry with a fresh replica file that syncs from Turso. */
         if (attempt === 1 && fs.existsSync(DB_PATH)) {
           try {
             const aside = `${DB_PATH}.pre-turso-${Date.now()}`;
@@ -627,7 +631,15 @@ function insertUser(fields) {
 (function seedOwnerAccount() {
   const password = process.env.OWNER_PASSWORD || '';
   if (!password) return;
-  if (get('SELECT id FROM users WHERE lower(username)=?', OWNER)) return;
+  const existing = get('SELECT id FROM users WHERE lower(username)=?', OWNER);
+  if (existing) {
+    /* Owner hamesha Pro: Sahil ne kaha "mujhe pro kar do" — startup par owner
+       ka plan Pro (bina expiry) + published pakka kar do, taaki test payment
+       se Normal ho gaya ho to bhi wapas Pro ho jaye. Password/profile nahi chhedte. */
+    run("UPDATE users SET plan='pro', plan_expires_at=NULL, published=1, is_owner=1 WHERE id=?", existing.id);
+    console.log(`Owner account @${OWNER} Pro plan par set hai`);
+    return;
+  }
   const email = (process.env.OWNER_EMAIL || '').trim().toLowerCase() || `${OWNER}@owner.local`;
   const salt = randomHex(16);
   try {
