@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS google_pending(
   display_name TEXT NOT NULL, expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS payments(
   id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, plan TEXT NOT NULL,
-  amount INTEGER NOT NULL, currency TEXT NOT NULL DEFAULT 'USD',
+  amount INTEGER NOT NULL, currency TEXT NOT NULL DEFAULT 'INR',
   razorpay_order_id TEXT NOT NULL UNIQUE, razorpay_payment_id TEXT,
   status TEXT NOT NULL DEFAULT 'created', created_at INTEGER NOT NULL DEFAULT 0, paid_at INTEGER);
 CREATE TABLE IF NOT EXISTS payment_settings(
@@ -124,7 +124,7 @@ function addCol(t, name, ddl) {
   db.prepare('UPDATE sessions SET created_at=? WHERE created_at=0').run(Date.now());
 
   const p = cols('payments');
-  addCol('payments', 'currency', "TEXT NOT NULL DEFAULT 'USD'");
+  addCol('payments', 'currency', "TEXT NOT NULL DEFAULT 'INR'");
   addCol('payments', 'razorpay_order_id', 'TEXT');
   addCol('payments', 'razorpay_payment_id', 'TEXT');
   addCol('payments', 'created_at', 'INTEGER NOT NULL DEFAULT 0');
@@ -414,8 +414,8 @@ function normalizeUrl(raw) {
 
 /* ---------------- Razorpay keys: stored settings first, env fallback ---------------- */
 const PLAN_PRICES = {
-  normal: { amount: 200, currency: 'USD', label: 'Normal plan — 1 month' },
-  pro: { amount: 500, currency: 'USD', label: 'Pro plan — 1 month' },
+  normal: { amount: 19900, currency: 'INR', label: 'Normal plan — 1 month' },
+  pro: { amount: 49900, currency: 'INR', label: 'Pro plan — 1 month' },
 };
 const PLAN_DAYS = 30;
 const storedRazorpayKeys = () => get('SELECT * FROM payment_settings WHERE id=1') || null;
