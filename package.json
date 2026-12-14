@@ -1,1 +1,1 @@
-{"name":"profile-bio-link","version":"1.0.0","private":true,"engines":{"node":">=22.5"},"scripts":{"start":"node server.js"}}
+{"dependencies":{"libsql":"^0.5.29"},"engines":{"node":">=22.5"},"name":"profile-bio-link","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
