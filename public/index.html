@@ -1,101 +1,23 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Profile Bio link — Ek link, saare links</title><meta name="description" content="Profile Bio link: apna ek bio link banao, saare social links ek page par. Free $0/month, Normal $2/month, Pro $5/month.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23065f46'/%3E%3Ctext x='50' y='60' font-size='30' font-weight='900' text-anchor='middle' fill='%23fff'%3EPBL%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css"><script src="https://accounts.google.com/gsi/client" async defer></script><script src="https://checkout.razorpay.com/v1/checkout.js"></script></head>
-<body>
-<header class="top">
- <div id="logo" class="logo" title="Profile Bio link">
-  <span class="pbl"><span class="lp">P</span><span class="lb">B</span><span class="ll">L</span><span class="tick tick-corner">✓</span></span>
-  <span class="logo-text"><span class="lt-main">Profile <span class="lt-bio">Bio</span> link <span class="tick">✓</span></span><span class="rainbow"></span><small>OFFICIAL</small></span>
- </div>
- <nav><button id="loginBtn" class="btn-light" onclick="showAuth()">Log in</button><button id="authBtn" class="btn-navy" onclick="showAuth()">Sign up</button></nav>
-</header>
-<main>
- <section class="hero">
-  <h1>Everything you are. In one, simple link in bio.</h1>
-  <p class="hero-p">Join the creators using Profile Bio link for their link in bio. One link to help you share everything you create, curate and sell from your Instagram, YouTube, WhatsApp and more.</p>
-  <div class="claim"><span class="claim-prefix">profilebio.link/</span><input id="claimName" placeholder="yourname" autocomplete="off"></div>
-  <button class="cta-pink" onclick="getStarted()">Get started</button>
-  <button id="demoBtn" class="cta-dark" onclick="openDemo()">Andar ka interface dekho — Demo kholo</button>
-  <p id="demoNote" class="demo-note">Demo sirf 2 baar dekh sakte ho.</p>
-  <p class="live-stats">1 creator · 5 links live</p>
-  <div class="visit-row"><input id="visitName" placeholder="Kisi ka page dekho — username"><button class="visit-btn" onclick="visitPage()">Visit page</button></div>
- </section>
-
- <section class="steps-wrap"><h2>Teen step mein page live</h2>
-  <div class="steps">
-   <div class="step"><b>1</b><span>Username chuno</span></div>
-   <div class="step"><b>2</b><span>Links add karo</span></div>
-   <div class="step"><b>3</b><span>Share karo</span></div>
-  </div>
- </section>
-
- <section id="themes"><h2>Apne style ki theme chuno</h2><div id="themeGrid" class="theme-grid"></div></section>
-
- <section id="plans"><h2>Plans</h2><div class="plans">
-  <div class="plan"><h3>Free</h3><b>$0/month</b><ul><li>Photo + background colour</li><li>Simple buttons, many links</li><li>Ek public link</li><li>No circle text</li></ul><button onclick="showAuth()">Free shuru karo</button></div>
-  <div class="plan hot"><span class="badge">POPULAR</span><h3>Normal</h3><b>$2/month</b><ul><li>Simple theme, colour change</li><li>Circle text</li><li>Paid buttons</li></ul><button onclick="buy('normal')">Normal lo</button></div>
-  <div class="plan"><h3>Pro</h3><b>$5/month</b><ul><li>Saare 12 effect themes</li><li>Full access, paid buttons</li><li>PRO badge</li></ul><button onclick="buy('pro')">Pro lo</button></div>
- </div><p class="note">Free plan hamesha free hai. Payment successful hote hi Normal/Pro plan 30 din ke liye khud activate ho jata hai.</p></section>
-
- <section id="demo" hidden>
-  <div class="demo-banner" id="demoBanner">Ye demo hai — sirf dekhne ke liye. Asli public link ke liye free account banao.</div>
-  <div class="dash-head"><h2>Demo Dashboard</h2><button class="btn-ghost" onclick="closeDemo()">Demo band karo</button></div>
-  <div class="tabs"><button class="tab active">Links</button><button class="tab">Themes</button><button class="tab">Analytics</button><button class="tab">Account</button></div>
-  <div class="panel"><h3>Links</h3><p class="note">Demo mein link add karne ka option dikhega, par save/public nahi hoga.</p>
-   <input placeholder="Title (demo)" disabled><input placeholder="https://... (demo)" disabled><button disabled>Add link</button>
-   <button class="cta small" onclick="showAuth()">Free account banao</button></div>
- </section>
-
- <section id="dash" hidden>
-  <div class="dash-head"><h2>Dashboard</h2><p id="who"></p></div>
-  <button id="adminBtn" class="admin-btn" hidden onclick="openAdmin()">🔐 Admin Panel</button>
-  <div class="tabs" role="tablist">
-   <button class="tab active" data-tab="linksTab" onclick="switchTab(this)">Links</button>
-   <button class="tab" data-tab="themesTab" onclick="switchTab(this)">Themes</button>
-   <button class="tab" data-tab="analyticsTab" onclick="switchTab(this)">Analytics</button>
-   <button class="tab" data-tab="accountTab" onclick="switchTab(this)">Account</button>
-  </div>
-
-  <div id="linksTab" class="panel tab-panel">
-   <h3>Profile</h3>
-   <input id="name" placeholder="Name"><input id="bio" placeholder="Bio">
-   <label class="check"><input type="checkbox" id="published"> Page public karo (publish)</label>
-   <p class="note" id="publicLink"></p>
-   <button onclick="saveProfile()">Profile save karo</button>
-   <h3>Links</h3>
-   <input id="lt" placeholder="Title"><input id="lu" placeholder="https://...">
-   <button onclick="addLink()">Add link</button><ul id="links" class="links"></ul>
-  </div>
-
-  <div id="themesTab" class="panel tab-panel" hidden>
-   <h3>Themes</h3><p class="note" id="themeNote"></p>
-   <div id="dashThemeGrid" class="theme-grid small"></div>
-   <input id="theme" type="hidden">
-   <button onclick="saveProfile()">Theme save karo</button>
-  </div>
-
-  <div id="analyticsTab" class="panel tab-panel" hidden>
-   <h3>Analytics</h3><div id="analytics" class="stats"></div>
-  </div>
-
-  <div id="accountTab" class="panel tab-panel" hidden>
-   <h3>Account</h3><div id="accountInfo" class="stats"></div>
-   <p><a href="#plans">Plans dekho — Normal $2/month · Pro $5/month</a></p>
-   <button onclick="logout()">Logout</button>
-  </div>
- </section>
-
- <section id="admin" hidden><h2>🔐 Admin Panel</h2><div id="adminBody"></div></section>
-</main>
-<dialog id="auth"><button class="x" onclick="document.getElementById('auth').close()" aria-label="Band karo">×</button>
- <h3>Login / Signup</h3>
- <div id="gbtn"></div><p id="gNote" class="note"></p>
- <div class="or">ya</div>
- <input id="username" placeholder="Username" autocomplete="username">
- <input id="email" placeholder="Email (signup ke liye)" autocomplete="email">
- <input id="password" type="password" placeholder="Password" autocomplete="current-password">
- <div class="row"><button onclick="doLogin()">Login</button><button class="btn-dark" onclick="doSignup()">Signup</button></div>
- <p id="msg" class="msg"></p></dialog>
-<footer>© Profile Bio link <span class="tick">✓</span> OFFICIAL · Mo Sahil · Terms · Privacy · Refund policy</footer>
-<script src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#065f46" />
+    <!-- Website logo (favicon): wahi PBL logo jo page ke andar hai —
+         gehra emerald-green gol seal, andar saaf "PBL" akshar (P pink, B sunehra,
+         L cyan) aur kone par neela verified tick.
+         Inline SVG hai, isliye browser /favicon.ico fetch nahi karta
+         (wo space ke routes ke bahar hai aur auth par fail hota hai). -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%2730%25%27%20cy%3D%2718%25%27%20r%3D%27110%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2310b981%27%2F%3E%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23065f46%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23022c22%27%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%27r%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f5c542%27%2F%3E%3Cstop%20offset%3D%2735%25%27%20stop-color%3D%27%23ff2e7e%27%2F%3E%3Cstop%20offset%3D%2765%25%27%20stop-color%3D%27%23a855f7%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2306b6d4%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2728.5%27%20fill%3D%27url%28%23g%29%27%20stroke%3D%27url%28%23r%29%27%20stroke-width%3D%273.5%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2739%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2CHelvetica%2Csans-serif%27%20font-size%3D%2721%27%20font-weight%3D%27900%27%20letter-spacing%3D%27-1%27%3E%3Ctspan%20fill%3D%27%23ff5c9e%27%3EP%3C%2Ftspan%3E%3Ctspan%20fill%3D%27%23f5c542%27%3EB%3C%2Ftspan%3E%3Ctspan%20fill%3D%27%2322d3ee%27%3EL%3C%2Ftspan%3E%3C%2Ftext%3E%3Cpath%20d%3D%27M16%2046h32%27%20stroke%3D%27white%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2751.5%27%20cy%3D%2751.5%27%20r%3D%2710%27%20fill%3D%27%230095f6%27%20stroke%3D%27white%27%20stroke-width%3D%272.2%27%2F%3E%3Cpath%20d%3D%27M46.8%2052l3.2%203.2%206.2-6.7%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
+    <title>Profile Bio link</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div
+      data-generated-space-root=""
+    ></div>
+  </body>
+</html>
