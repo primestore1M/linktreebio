@@ -158,9 +158,11 @@ CREATE TABLE IF NOT EXISTS links(
   active INTEGER NOT NULL DEFAULT 1, clicks INTEGER NOT NULL DEFAULT 0,
   created_at INTEGER NOT NULL DEFAULT 0);`);
 
-const cols = (t) => db.prepare(`PRAGMA table_info(${t})`).all().map((r) => r.name);
+const cols = (t) => db.prepare(`PRAGMA table_info(${t})`).all().map((r) => String(r.name).toLowerCase());
 function addCol(t, name, ddl) {
-  if (!cols(t).includes(name)) db.exec(`ALTER TABLE ${t} ADD COLUMN ${name} ${ddl}`);
+  if (cols(t).includes(name.toLowerCase())) return;
+  try { db.exec(`ALTER TABLE ${t} ADD COLUMN ${name} ${ddl}`); }
+  catch (e) { if (!/duplicate column/i.test(e.message)) throw e; }
 }
 /* Previous standalone server.js used different column names; add the source
    columns and backfill so an existing data.db keeps working. */
