@@ -261,7 +261,19 @@ function addCol(t, name, ddl) {
 
 /* libsql rows carry a `_metadata` field node:sqlite rows don't; strip it so
    both database modes return identical row shapes. */
-const stripMeta = (row) => { if (row && typeof row === 'object') delete row._metadata; return row; };
+const stripMeta = (row) => {
+  if (row && typeof row === 'object') {
+    delete row._metadata;
+    /* Turso par kuch column bade aksharon mein bane the (jaise PLAN) — SELECT *
+       unhe waise hi deta hai, isliye user.plan undefined ho jata tha aur plan
+       page tak nahi pahunchta tha. Har key ka chhota-akshar wala naam bhi do. */
+    for (const k of Object.keys(row)) {
+      const lk = k.toLowerCase();
+      if (lk !== k && row[lk] === undefined) row[lk] = row[k];
+    }
+  }
+  return row;
+};
 const get = (sql, ...a) => stripMeta(db.prepare(sql).get(...a));
 const all = (sql, ...a) => db.prepare(sql).all(...a).map(stripMeta);
 const run = (sql, ...a) => db.prepare(sql).run(...a);
