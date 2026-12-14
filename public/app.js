@@ -31,7 +31,7 @@ const DEMO_KEY='pbl_demo_views';
 const demoViews=()=>parseInt(localStorage.getItem(DEMO_KEY)||'0',10)||0;
 function refreshDemoBtn(){const n=demoViews(),b=$('demoBtn');
  if(n>=2){b.disabled=true;b.textContent='Demo khatam — 2 baar dekh liya';$('demoNote').textContent='Demo khatam. Free account banao, phir sab chalega.'}
- else{b.disabled=false;b.textContent='Demo kholo';$('demoNote').textContent=n===1?'Demo: aakhri mauka — sirf 1 baar bacha hai':'Demo sirf 2 baar dekh sakte ho'}}
+ else{b.disabled=false;b.textContent='Andar ka interface dekho — Demo kholo';$('demoNote').textContent=n===1?'Demo: aakhri mauka — sirf 1 baar bacha hai.':'Demo sirf 2 baar dekh sakte ho.'}}
 function openDemo(){const n=demoViews();if(n>=2){refreshDemoBtn();return}
  localStorage.setItem(DEMO_KEY,String(n+1));refreshDemoBtn();
  $('demoBanner').textContent=n+1>=2?'Ye demo ka aakhri mauka hai — band karne ke baad demo dobara nahi khulega. Free account banao.':'Ye demo hai — sirf dekhne ke liye. Asli public link ke liye free account banao.';
@@ -39,6 +39,8 @@ function openDemo(){const n=demoViews();if(n>=2){refreshDemoBtn();return}
 function closeDemo(){$('demo').hidden=true;refreshDemoBtn()}
 refreshDemoBtn();
 
+function getStarted(){const n=$('claimName').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');if(n)$('username').value=n;showAuth()}
+function visitPage(){const n=$('visitName').value.trim().toLowerCase().replace(/^@/,'');if(!n){alert('Username daalo');return}location.href='/u/'+encodeURIComponent(n)}
 /* Auth */
 function showAuth(){$('msg').textContent='';$('auth').showModal()}
 $('authBtn').onclick=()=>{if(me){$('dash').scrollIntoView({behavior:'smooth'})}else showAuth()};
@@ -51,7 +53,7 @@ async function logout(){await api('/api/logout',{method:'POST'});location.reload
 function switchTab(btn){document.querySelectorAll('#dash .tab').forEach(t=>t.classList.toggle('active',t===btn));
  document.querySelectorAll('.tab-panel').forEach(p=>p.hidden=p.id!==btn.dataset.tab)}
 async function render(){try{const d=await api('/api/me');me=d.user;myLinks=d.links;
- $('dash').hidden=false;$('authBtn').textContent='Dashboard';
+ $('dash').hidden=false;$('authBtn').textContent='Dashboard';if($('loginBtn'))$('loginBtn').hidden=true;
  $('who').textContent=`@${me.username} · ${me.plan.toUpperCase()} plan`;
  $('name').value=me.name||'';$('bio').value=me.bio||'';$('published').checked=!!me.published;
  $('theme').value=(me.plan==='free'?'simple':(me.theme||'simple'));pickThemeSilent($('theme').value);

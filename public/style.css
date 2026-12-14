@@ -71,3 +71,34 @@ dialog .x{float:right;background:#f1f5f9;color:#1c1033;box-shadow:none;width:36p
 footer{text-align:center;padding:30px;color:#5b5470}
 @media(max-width:560px){.top nav a{display:none}.logo-text{font-size:15px}.steps{gap:6px}.step{font-size:12px;padding:10px 3px}}
 @media(prefers-reduced-motion:reduce){.fx i,.linkbtn:after,.avatar-ring{animation:none}}
+
+/* === Exact in-app landing (screenshot match) === */
+body{background:#c6f16d;color:#102a1e;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.top{position:sticky;top:8px;z-index:20;margin:8px 10px 0;padding:8px 10px;background:#fff;border:1px solid #00000014;border-radius:999px;box-shadow:0 10px 28px #00000014;backdrop-filter:none}
+.logo{gap:8px}.pbl{width:56px;height:56px;flex-basis:56px;border:3px solid transparent;background:linear-gradient(#065f46,#022c22) padding-box,conic-gradient(#ff5da2,#ffd166,#4cc9f0,#a3e635,#ff5da2) border-box}
+.logo-text{display:flex;flex-direction:column;line-height:1.05}
+.lt-main{font-size:19px;font-weight:900;color:#102a1e;white-space:nowrap}
+.lt-bio{background:linear-gradient(90deg,#f59e0b,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rainbow{height:3px;border-radius:99px;margin:3px 0;background:linear-gradient(90deg,#8b5cf6,#3b82f6,#22c55e,#eab308,#f97316)}
+.logo-text small{letter-spacing:4px;font-size:10px;color:#b45309;font-weight:700}
+.top nav{gap:8px}.btn-light{background:#eef0ea;color:#102a1e;box-shadow:none;padding:13px 18px;font-size:16px}
+.btn-navy{background:#101827;color:#fff;box-shadow:none;padding:13px 18px;font-size:16px}
+main{max-width:760px;padding:0 18px 40px}
+.hero{text-align:left;padding:44px 4px 10px}
+.hero h1{font-size:clamp(44px,11vw,72px);line-height:1.04;letter-spacing:-1.5px;color:#0b2e1f;margin:0 0 26px;font-weight:900}
+.hero-p{font-size:clamp(19px,5vw,24px);line-height:1.45;color:#173d2a;margin:0 0 34px}
+.claim{display:flex;align-items:center;background:#fff;border-radius:18px;padding:6px 18px;box-shadow:0 4px 14px #0001;margin-bottom:16px}
+.claim-prefix{font-size:19px;color:#374151;white-space:nowrap}
+.claim input{border:0;margin:0;padding:14px 4px;font-size:19px;max-width:none;outline:none;background:transparent}
+.claim input::placeholder{color:#9ca3af}
+.cta-pink{display:block;width:100%;background:#ff2e7e;color:#fff;font-size:20px;font-weight:800;padding:19px;border-radius:999px;box-shadow:0 12px 26px #ff2e7e44;margin-bottom:16px}
+.cta-dark{display:block;width:100%;background:#0b2e1f;color:#c6f16d;font-size:20px;font-weight:800;line-height:1.35;padding:20px 26px;border-radius:999px;box-shadow:0 12px 26px #0b2e1f33}
+.cta-dark:disabled{background:#3f5a4c;color:#d9f99d}
+.demo-note{color:#173d2a;font-size:17px;margin:18px 2px 22px}
+.live-stats{color:#173d2a;font-size:17px;font-weight:600;margin:0 2px 30px}
+.visit-row{display:flex;gap:10px;align-items:stretch}
+.visit-row input{flex:1;margin:0;max-width:none;border-radius:999px;border:1px solid #00000022;background:#f7fee7;padding:15px 20px;font-size:16px}
+.visit-btn{background:#0b2e1f;color:#c6f16d;box-shadow:none;padding:15px 22px;font-size:17px;white-space:nowrap}
+h2{color:#0b2e1f}.note{color:#2c523c}
+footer{color:#2c523c}
+@media(max-width:560px){.lt-main{font-size:16px}.pbl{width:48px;height:48px;flex-basis:48px;font-size:14px}.btn-light,.btn-navy{padding:11px 13px;font-size:15px}.top{margin:6px 6px 0;padding:6px 8px}}

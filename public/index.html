@@ -6,24 +6,20 @@
 <header class="top">
  <div id="logo" class="logo" title="Profile Bio link">
   <span class="pbl"><span class="lp">P</span><span class="lb">B</span><span class="ll">L</span><span class="tick tick-corner">✓</span></span>
-  <span class="logo-text">Profile Bio link <span class="tick">✓</span><small>OFFICIAL</small></span>
+  <span class="logo-text"><span class="lt-main">Profile <span class="lt-bio">Bio</span> link <span class="tick">✓</span></span><span class="rainbow"></span><small>OFFICIAL</small></span>
  </div>
- <nav><a href="#themes">Themes</a><a href="#plans">Plans</a><button id="authBtn" class="btn-dark">Login / Signup</button></nav>
+ <nav><button id="loginBtn" class="btn-light" onclick="showAuth()">Log in</button><button id="authBtn" class="btn-navy" onclick="showAuth()">Sign up</button></nav>
 </header>
 <main>
  <section class="hero">
-  <h1>Ek link.<br><span class="grad">Saare links.</span></h1>
-  <p>Instagram, YouTube, WhatsApp — sab ek sundar page par. Apna page banao FREE.</p>
-  <div class="hero-btns">
-   <button class="cta" onclick="showAuth()">अपना page बनाओ FREE</button>
-   <button id="demoBtn" class="btn-ghost" onclick="openDemo()">Demo kholo</button>
-  </div>
-  <p id="demoNote" class="note">Demo sirf 2 baar dekh sakte ho</p>
-  <div class="phone theme-card sakura"><div class="fx"></div>
-   <div class="avatar-ring"><div class="avatar">👑</div></div>
-   <h3>Your Name <span class="tick">✓</span></h3><p class="bio">Mera bio yahan aayega</p>
-   <a class="linkbtn">▶ YouTube</a><a class="linkbtn">◎ Instagram</a><a class="linkbtn">✈ Telegram</a>
-  </div>
+  <h1>Everything you are. In one, simple link in bio.</h1>
+  <p class="hero-p">Join the creators using Profile Bio link for their link in bio. One link to help you share everything you create, curate and sell from your Instagram, YouTube, WhatsApp and more.</p>
+  <div class="claim"><span class="claim-prefix">profilebio.link/</span><input id="claimName" placeholder="yourname" autocomplete="off"></div>
+  <button class="cta-pink" onclick="getStarted()">Get started</button>
+  <button id="demoBtn" class="cta-dark" onclick="openDemo()">Andar ka interface dekho — Demo kholo</button>
+  <p id="demoNote" class="demo-note">Demo sirf 2 baar dekh sakte ho.</p>
+  <p class="live-stats">1 creator · 5 links live</p>
+  <div class="visit-row"><input id="visitName" placeholder="Kisi ka page dekho — username"><button class="visit-btn" onclick="visitPage()">Visit page</button></div>
  </section>
 
  <section class="steps-wrap"><h2>Teen step mein page live</h2>
