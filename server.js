@@ -1,5 +1,5 @@
 'use strict';
-/* Profile Bio link — standalone Node server (Node >=22.5; only dependency is
+/* Link Tree Bio — standalone Node server (Node >=22.5; only dependency is
    the optional `libsql` package used for Turso persistent storage, below).
    Port of the approved artifact server actions (actions.ts/schema.ts/webauthn.ts).
    API: POST /actions  { "action": "<name>", "args": { ... } }
@@ -309,8 +309,8 @@ function verifyPassword(password, user) {
 
 /* ---------------- validation (mirrors the zod schemas in actions.ts) ---------------- */
 const RESERVED_USERNAMES = new Set([
-  'admin', 'administrator', 'support', 'help', 'official', 'profilebiolink',
-  'profile-bio-link', 'login', 'signup', 'register', 'account', 'settings',
+  'admin', 'administrator', 'support', 'help', 'official', 'profilebiolink', 'linktreebio',
+  'profile-bio-link', 'link-tree-bio', 'login', 'signup', 'register', 'account', 'settings',
   'plans', 'payment', 'razorpay', 'api', 'www', 'root', 'system', 'moderator',
 ]);
 function fail(msg) { throw new Error(msg); }
@@ -1299,7 +1299,7 @@ const Actions = {
         headers: { 'Content-Type': 'application/json', Authorization: razorpayAuth(keys) },
         body: JSON.stringify({
           amount: price.amount, currency: price.currency, receipt,
-          notes: { user_id: String(user.id), username: user.username, plan, service: 'Profile Bio link' },
+          notes: { user_id: String(user.id), username: user.username, plan, service: 'Link Tree Bio' },
         }),
       });
     } catch (e) {
@@ -1643,4 +1643,4 @@ const server = http.createServer(async (req, res) => {
   }
   return sendJson(res, 404, { error: 'Page nahi mila' });
 });
-server.listen(PORT, () => console.log(`Profile Bio link server on port ${PORT} (owner: ${OWNER})`));
+server.listen(PORT, () => console.log(`Link Tree Bio server on port ${PORT} (owner: ${OWNER})`));
