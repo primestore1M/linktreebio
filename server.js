@@ -941,7 +941,7 @@ const Actions = {
         fail('Avatar colour Free plan mein nahi badalta — photo lagao, ya Normal plan lo');
       }
       if (buttonStyle !== user.button_style && !buttonStyle.startsWith('simple-')) {
-        fail('Free plan mein sirf Free buttons (simple) chalenge — Paid buttons Normal $2/month ya Pro $5/month mein hain');
+        fail('Free plan mein sirf Free buttons (simple) chalenge — Paid buttons Normal ₹199/month ya Pro ₹499/month mein hain');
       }
     }
     if (user.plan !== 'pro' && ((theme !== user.theme && theme !== 'simple') || font !== user.font)) {
