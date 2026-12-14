@@ -5,7 +5,9 @@
    Success: 200 with the action result fields at top level, also under "result".
    Failure: 400 { "error": "<message>" }  (404 for unknown action).
    Sessions are token-based: client stores the token and passes it in args.
-   Env: PORT, OWNER_USERNAME (default "sahil"), GOOGLE_CLIENT_ID,
+   Env: PORT, OWNER_USERNAME (default "sahil"), OWNER_PASSWORD +
+        OWNER_EMAIL (optional permanent owner seed, see seedOwnerAccount),
+        GOOGLE_CLIENT_ID,
         RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, DB_PATH (default ./data.db),
         ADMIN_PASSWORD_HASH + ADMIN_PASSWORD_SALT (optional override; see below).
    Stored settings (owner-saved Google Client ID / Razorpay keys) take
@@ -142,6 +144,8 @@ function addCol(t, name, ddl) {
         VALUES(?,?,?,?,?,?)`).run(r.user_id, r.id, Buffer.from(r.public_key).toString(), r.counter || 0, transports, Date.now());
     }
   }
+  try { db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username_lower ON users(lower(username))'); }
+  catch (e) { console.error('username unique index:', e.message); }
   db.prepare('UPDATE users SET is_owner=CASE WHEN username=? THEN 1 ELSE 0 END').run(OWNER);
 })();
 
@@ -518,14 +522,48 @@ function suggestedUsername(email) {
   return cleaned.length >= 3 && !RESERVED_USERNAMES.has(cleaned) ? cleaned : '';
 }
 function insertUser(fields) {
-  const r = run(`INSERT INTO users(username,email,email_normalized,display_name,password_hash,salt,
+  let r;
+  try {
+  r = run(`INSERT INTO users(username,email,email_normalized,display_name,password_hash,salt,
       google_sub,button_style,theme,plan,published,is_owner,created_at)
     VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`,
   fields.username, fields.email, normalizeEmail(fields.email), fields.displayName,
   fields.passwordHash, fields.salt, fields.googleSub || null, 'simple-pill', 'simple',
   'free', 0, fields.username === OWNER ? 1 : 0, now());
+  } catch (e) {
+    if (/UNIQUE|unique/.test(e.message || '')) {
+      fail(`@${fields.username} pehle se liya gaya hai — ye username available nahi hai, doosra username chuno`);
+    }
+    throw e;
+  }
   return get('SELECT * FROM users WHERE id=?', Number(r.lastInsertRowid));
 }
+
+/* Permanent owner seed: Render free tier wipes data.db on redeploy, so if
+   OWNER_PASSWORD is set in env and the owner user does not exist yet, recreate
+   it on startup (Pro plan, published, owner). Existing user is never touched,
+   so a changed password/profile in DB always wins. Password is only hashed,
+   never logged. OWNER_EMAIL optional; placeholder never matches a Google
+   email, so Google login/link still works. */
+(function seedOwnerAccount() {
+  const password = process.env.OWNER_PASSWORD || '';
+  if (!password) return;
+  if (get('SELECT id FROM users WHERE lower(username)=?', OWNER)) return;
+  const email = (process.env.OWNER_EMAIL || '').trim().toLowerCase() || `${OWNER}@owner.local`;
+  const salt = randomHex(16);
+  try {
+    run(`INSERT INTO users(username,email,email_normalized,display_name,password_hash,salt,
+        google_sub,button_style,theme,plan,published,is_owner,created_at)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+    OWNER, email, normalizeEmail(email),
+    OWNER.charAt(0).toUpperCase() + OWNER.slice(1),
+    hashPassword(password, salt), salt, null, 'simple-pill', 'simple',
+    'pro', 1, 1, now());
+    console.log(`Owner account @${OWNER} seeded from env`);
+  } catch (e) {
+    if (!/UNIQUE|unique/.test(e.message || '')) throw e;
+  }
+})();
 
 /* ---------------- WebAuthn (fingerprint/passkey) — port of webauthn.ts ---------------- */
 const b64urlEncode = (buf) => Buffer.from(buf).toString('base64url');
@@ -738,7 +776,7 @@ const Actions = {
   checkUsername(args) {
     const username = usernameField(args.username);
     if (RESERVED_USERNAMES.has(username)) return { available: false };
-    return { available: !get('SELECT id FROM users WHERE username=?', username) };
+    return { available: !get('SELECT id FROM users WHERE lower(username)=?', username) };
   },
 
   signup(args) {
@@ -754,9 +792,9 @@ const Actions = {
       recordAttempt(attemptKey);
       fail(`@${username} nahi mil sakta, doosra username chuno`);
     }
-    if (get('SELECT id FROM users WHERE username=?', username)) {
+    if (get('SELECT id FROM users WHERE lower(username)=?', username)) {
       recordAttempt(attemptKey);
-      fail(`@${username} pehle se liya hua hai, doosra username chuno`);
+      fail(`@${username} pehle se liya gaya hai — ye username available nahi hai, doosra username chuno`);
     }
     if (findUserByNormalizedEmail(email)) {
       recordAttempt(attemptKey);
@@ -838,8 +876,8 @@ const Actions = {
     const pending = requireGooglePending(pendingToken);
     if (isDisposableEmail(pending.email)) fail(DISPOSABLE_EMAIL_MSG);
     if (RESERVED_USERNAMES.has(username)) fail(`@${username} nahi mil sakta, doosra username chuno`);
-    if (get('SELECT id FROM users WHERE username=?', username)) {
-      fail(`@${username} pehle se liya hua hai, doosra username chuno`);
+    if (get('SELECT id FROM users WHERE lower(username)=?', username)) {
+      fail(`@${username} pehle se liya gaya hai — ye username available nahi hai, doosra username chuno`);
     }
     if (get('SELECT id FROM users WHERE google_sub=?', pending.google_sub)
       || findUserByNormalizedEmail(pending.email)) {
