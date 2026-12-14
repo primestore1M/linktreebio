@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://linktreebio.onrender.com/sitemap.xml
