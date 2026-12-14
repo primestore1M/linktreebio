@@ -1,5 +1,6 @@
 'use strict';
-/* Profile Bio link — standalone Node server (no npm dependencies, Node >=22.5).
+/* Profile Bio link — standalone Node server (Node >=22.5; only dependency is
+   the optional `libsql` package used for Turso persistent storage, below).
    Port of the approved artifact server actions (actions.ts/schema.ts/webauthn.ts).
    API: POST /actions  { "action": "<name>", "args": { ... } }
    Success: 200 with the action result fields at top level, also under "result".
@@ -9,6 +10,9 @@
         OWNER_EMAIL (optional permanent owner seed, see seedOwnerAccount),
         GOOGLE_CLIENT_ID,
         RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, DB_PATH (default ./data.db),
+        TURSO_DATABASE_URL + TURSO_AUTH_TOKEN (optional; when both are set the
+        database is a Turso/libSQL embedded replica so data survives redeploys
+        on hosts with an ephemeral disk, e.g. Render free tier),
         ADMIN_PASSWORD_HASH + ADMIN_PASSWORD_SALT (optional override; see below).
    Stored settings (owner-saved Google Client ID / Razorpay keys) take
    precedence over env, exactly as in the source. Secrets are never returned. */
@@ -26,7 +30,77 @@ const OWNER = (process.env.OWNER_USERNAME || 'sahil').trim().toLowerCase();
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data.db');
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
-const db = new DatabaseSync(DB_PATH);
+/* ---------------- database: Turso embedded replica or local file ----------------
+   Render free tier wipes the local disk on every redeploy, so a plain local
+   data.db loses every user (including paid plans). When TURSO_DATABASE_URL +
+   TURSO_AUTH_TOKEN are set, the DB is a libSQL embedded replica: reads run
+   against the local replica file, but every write is sent to the Turso cloud
+   primary first and only then reflected locally (read-your-writes), so data
+   is durable in Turso across redeploys/restarts. db.sync() pulls any changes
+   made elsewhere; it runs once at startup and then every minute. The libsql
+   package exposes the same synchronous prepare().get/all/run + exec API this
+   server already uses, so nothing else changes.
+   Without the Turso env vars, behaviour is exactly as before: node:sqlite on
+   the local DB_PATH file (local development / fallback).
+   If Turso is configured but unreachable at startup we retry, then exit so
+   the host restarts us — silently falling back to a throwaway local file
+   would lose paid users' data on the next redeploy, which is worse than a
+   brief restart loop while Turso is down. Periodic sync failures after
+   startup are only logged; the site keeps serving from the replica. */
+const TURSO_URL = (process.env.TURSO_DATABASE_URL || '').trim();
+const TURSO_TOKEN = (process.env.TURSO_AUTH_TOKEN || '').trim();
+const sleepSync = (ms) => { try { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); } catch (e) { /* no-op */ } };
+
+function openDatabase() {
+  if (TURSO_URL && TURSO_TOKEN) {
+    if (!/^(libsql|https):\/\/[^\s]+$/.test(TURSO_URL)) {
+      console.error('TURSO_DATABASE_URL galat format mein hai — ye libsql://...turso.io jaisa hona chahiye. Render Environment mein sahi URL daalo.');
+      process.exit(1);
+    }
+    let LibsqlDatabase;
+    try { LibsqlDatabase = require('libsql'); }
+    catch (e) {
+      console.error('TURSO_DATABASE_URL set but the "libsql" package is not installed. Run: npm install');
+      process.exit(1);
+    }
+    let lastErr = null;
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      try {
+        const replica = new LibsqlDatabase(DB_PATH, { syncUrl: TURSO_URL, authToken: TURSO_TOKEN });
+        try { replica.sync(); } catch (e) { console.error('Turso initial sync:', e.message); }
+        console.log('Database: Turso embedded replica (persistent, survives redeploy)');
+        const timer = setInterval(() => {
+          try { replica.sync(); }
+          catch (e) { console.error('Turso periodic sync failed (site keeps running):', e.message); }
+        }, 60 * 1000);
+        if (timer.unref) timer.unref();
+        return replica;
+      } catch (e) {
+        lastErr = e;
+        console.error(`Turso connect attempt ${attempt}/4 failed:`, e.message);
+        if (attempt === 1 && fs.existsSync(DB_PATH)) {
+          try {
+            const aside = `${DB_PATH}.pre-turso-${Date.now()}`;
+            fs.renameSync(DB_PATH, aside);
+            for (const suffix of ['-wal', '-shm']) {
+              if (fs.existsSync(DB_PATH + suffix)) fs.renameSync(DB_PATH + suffix, aside + suffix);
+            }
+            console.error(`Moved existing local DB file aside to ${aside}; retrying with a fresh Turso replica.`);
+          } catch (renameErr) { console.error('Could not move local DB aside:', renameErr.message); }
+        }
+        if (attempt < 4) sleepSync(attempt * 2000);
+      }
+    }
+    console.error('Turso database unreachable after retries; exiting so the host restarts the service.', lastErr && lastErr.message);
+    process.exit(1);
+  }
+  if (TURSO_URL || TURSO_TOKEN) {
+    console.error('WARNING: only one of TURSO_DATABASE_URL / TURSO_AUTH_TOKEN is set — both are needed. Using local DB file.');
+  }
+  console.log('Database: local file (data will NOT survive redeploy on ephemeral hosts)');
+  return new DatabaseSync(DB_PATH);
+}
+const db = openDatabase();
 db.exec('PRAGMA busy_timeout = 5000;');
 
 /* ---------------- schema (source schema.ts) + old-DB migration ---------------- */
@@ -179,8 +253,11 @@ function addCol(t, name, ddl) {
   }
 })();
 
-const get = (sql, ...a) => db.prepare(sql).get(...a);
-const all = (sql, ...a) => db.prepare(sql).all(...a);
+/* libsql rows carry a `_metadata` field node:sqlite rows don't; strip it so
+   both database modes return identical row shapes. */
+const stripMeta = (row) => { if (row && typeof row === 'object') delete row._metadata; return row; };
+const get = (sql, ...a) => stripMeta(db.prepare(sql).get(...a));
+const all = (sql, ...a) => db.prepare(sql).all(...a).map(stripMeta);
 const run = (sql, ...a) => db.prepare(sql).run(...a);
 const now = () => Date.now();
 const iso = (ms) => (ms ? new Date(ms).toISOString() : null);
