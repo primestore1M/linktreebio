@@ -1,0 +1,16 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#1c1033;min-height:100vh}
+.theme-sakura{background:linear-gradient(160deg,#fff,#ffd7ec,#ffb3d9)}.theme-sky{background:linear-gradient(160deg,#fff,#cfeeff,#8fd4ff)}
+.theme-peach{background:linear-gradient(160deg,#fff,#ffe3c2,#ffb98a)}.theme-mint{background:linear-gradient(160deg,#fff,#d2ffe9,#8ff0c4)}
+.theme-lavender{background:linear-gradient(160deg,#fff,#e6dcff,#c3a6ff)}.theme-diamond{background:linear-gradient(160deg,#eaffff,#b8f1ff,#e3c8ff,#ffc8ec)}
+.theme-simple{background:#f4f4f8}header{display:flex;justify-content:space-between;padding:16px 5vw}.logo{font-weight:800;cursor:pointer}
+main{max-width:1000px;margin:auto;padding:20px}.hero{text-align:center}.hero h1{font-size:clamp(40px,8vw,72px);margin:20px}
+.cta{background:linear-gradient(90deg,#ff4fa3,#7b4dff);color:#fff;border:0;padding:16px 28px;border-radius:999px;font-size:18px;box-shadow:0 10px 30px #ff4fa366}
+.phone,.card{max-width:340px;margin:30px auto;background:#ffffffb8;backdrop-filter:blur(12px);border-radius:36px;padding:28px;text-align:center;box-shadow:0 20px 50px #0002}
+.avatar{width:96px;height:96px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:42px;background:#fff;object-fit:cover}
+.linkbtn{display:block;margin:12px 0;padding:13px;border-radius:999px;background:#fff;color:#1c1033;text-decoration:none;font-weight:700;box-shadow:0 6px 18px #0002}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.plan{background:#ffffffcc;border-radius:24px;padding:22px}.plan b{font-size:28px}.hot{outline:3px solid #ff4fa3}
+button{padding:11px 18px;border-radius:999px;border:0;background:#1c1033;color:#fff;cursor:pointer}input,select{display:block;width:100%;max-width:420px;margin:10px 0;padding:12px;border-radius:12px;border:1px solid #ccc}
+dialog{border:0;border-radius:20px;padding:24px;width:min(92vw,400px)}footer{text-align:center;padding:30px}
+.pbl{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#12b981,#065f46 65%,#022c22);border:2px solid #ffd166;font-weight:900;position:relative;vertical-align:middle}
+.tick{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:12px;font-weight:900}
+.logo small{letter-spacing:2px;color:#065f46}

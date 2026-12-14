@@ -1,0 +1,26 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile Bio link — Ek link, saare links</title><meta name="description" content="Profile Bio link: apna ek bio link banao, saare social links ek page par. Free $0/month, Normal $2/month, Pro $5/month.">
+<link rel="stylesheet" href="/style.css"><script src="https://accounts.google.com/gsi/client" async></script><script src="https://checkout.razorpay.com/v1/checkout.js"></script></head>
+<body class="theme-sakura"><header><div id="logo" class="logo"><span class="pbl"><span style="color:#ff5da2">P</span><span style="color:#ffd166">B</span><span style="color:#4cc9f0">L</span><span class="tick">✓</span></span> Profile Bio link <span class="tick">✓</span> <small>OFFICIAL</small></div><nav><a href="#plans">Plans</a> <button id="authBtn">Login / Signup</button></nav></header>
+<main>
+<section class="hero"><h1>Ek link.<br>Saare links.</h1><p>Instagram, YouTube, WhatsApp — sab ek sundar page par. Apna page banao FREE.</p>
+<button class="cta" onclick="showAuth()">अपना page बनाओ FREE</button>
+<div class="phone"><div class="avatar">👑</div><h3>SAHIL MODS</h3><a class="linkbtn">▶ YouTube</a><a class="linkbtn">◎ Instagram</a><a class="linkbtn">✈ Telegram</a></div></section>
+<section id="plans"><h2>Plans</h2><div class="plans">
+<div class="plan"><h3>Free</h3><b>$0/month</b><ul><li>Photo + background colour</li><li>Simple buttons, many links</li><li>Ek public link</li><li>No circle text</li></ul><button onclick="showAuth()">Free shuru karo</button></div>
+<div class="plan hot"><h3>Normal</h3><b>$2/month</b><ul><li>Simple theme, colour change</li><li>Circle text</li><li>Paid buttons</li></ul><button onclick="buy('normal')">Normal lo</button></div>
+<div class="plan"><h3>Pro</h3><b>$5/month</b><ul><li>Saare effect themes</li><li>Full access, paid buttons</li><li>PRO badge</li></ul><button onclick="buy('pro')">Pro lo</button></div>
+</div></section>
+<section id="dash" hidden><h2>Dashboard</h2><p id="who"></p>
+<input id="name" placeholder="Name"><input id="bio" placeholder="Bio">
+<select id="theme"><option>simple</option><option>sakura</option><option>sky</option><option>peach</option><option>mint</option><option>lavender</option><option>diamond</option></select>
+<label><input type="checkbox" id="published"> Page public karo</label><button onclick="saveProfile()">Save</button>
+<h3>Links</h3><input id="lt" placeholder="Title"><input id="lu" placeholder="https://..."><button onclick="addLink()">Add link</button><ul id="links"></ul>
+<button onclick="logout()">Logout</button></section>
+<section id="admin" hidden><h2>Admin</h2><div id="adminBody"></div></section>
+</main>
+<dialog id="auth"><h3>Login / Signup</h3><div id="gbtn"></div>
+<input id="username" placeholder="Username"><input id="email" placeholder="Email (signup)"><input id="password" type="password" placeholder="Password">
+<button onclick="doLogin()">Login</button> <button onclick="doSignup()">Signup</button> <button onclick="document.getElementById('auth').close()">Band karo</button><p id="msg"></p></dialog>
+<footer>© Profile Bio link · Mo Sahil · Terms · Privacy · Refund policy</footer>
+<script src="/app.js"></script></body></html>
