@@ -345,7 +345,7 @@
     } catch (e) {}
     scanning = false;
   }
-  var timer = null;
+  function t4LayoutFix(){try{var nav=document.querySelector('nav[aria-label="Dashboard"]');if(nav){nav.style.display='flex';nav.style.gap='4px';nav.style.padding='6px';nav.querySelectorAll('button').forEach(function(b){b.style.flex='1 1 0';b.style.minWidth='0';b.style.padding='8px 2px';b.style.fontSize='11px';b.querySelectorAll('span').forEach(function(s){s.style.whiteSpace='nowrap';s.style.overflow='visible';s.style.textOverflow='clip';});});}var lant=String.fromCodePoint(127982);document.querySelectorAll('button').forEach(function(btn){var t=btn.textContent||'';if(t.indexOf('Paid signature capsule button')!==-1){btn.querySelectorAll('div').forEach(function(d){var bg='';try{bg=getComputedStyle(d).backgroundImage;}catch(e){}if(d.clientHeight>90&&bg.indexOf('gradient')!==-1){d.style.background='linear-gradient(180deg,#ecfdf5,#d1fae5 55%,#a7f3d0)';}});btn.querySelectorAll('*').forEach(function(el){if(el.children.length===0&&(el.textContent||'').indexOf(lant)!==-1)el.style.display='none';});}});document.querySelectorAll('span,div,p').forEach(function(el){var tx=(el.textContent||'').trim();if(tx==='Instagram'&&el.clientWidth>0&&el.clientWidth<64){el.style.fontSize='9px';el.style.letterSpacing='-0.3px';el.style.overflow='visible';el.style.textOverflow='clip';el.style.whiteSpace='nowrap';if(el.parentElement){el.parentElement.style.paddingLeft='4px';el.parentElement.style.paddingRight='4px';}}if(tx.indexOf('Signature button laga hai')===0){el.style.position='static';el.style.display='inline-flex';el.style.margin='8px 0';el.style.top='auto';el.style.left='auto';el.style.transform='none';}if(tx.indexOf('Save ho gaya')===0){var now=Date.now();if(!el.dataset.t4toast)el.dataset.t4toast=now;if(now-(+el.dataset.t4toast)>2500)el.style.display='none';}});}catch(e){}}var timer = null;
   function schedule() {
     if (timer) return;
     timer = setTimeout(function () { timer = null; scan(); }, 250);
@@ -357,7 +357,7 @@
         childList: true, subtree: true, characterData: true
       });
     } catch (e) {}
-    setInterval(scan, 1200);
+    setInterval(scan, 1200); setInterval(t4LayoutFix, 700); t4LayoutFix();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start);
