@@ -1,10 +1,14 @@
 // Link Tree Bio - landing page preview only.
-// Scoped overlay: paints the "Emerald Peacock" look inside the always-visible
-// preview phone on the starting page. It does not change plans, login,
-// dashboard, themes, payments or any user data. The overlay is appended as an
-// extra node (React's own nodes are never edited), so typing in the username
-// box or navigating away and back keeps working; a MutationObserver re-applies
-// it whenever the landing page re-renders.
+// Scoped overlay: paints the "Emerald Peacock" effect look inside the
+// always-visible preview phone on the starting page: white-to-emerald
+// background, swaying peacock feather behind the crown glass-circle profile,
+// rotating OFFICIAL LINK TREE BIO circle text, @linktreebio with blue tick,
+// Views/Likes pills with a big heart pop effect, and six white-mint glass
+// social buttons without arrows. It does not change plans, login, dashboard,
+// themes, payments or any user data. The overlay is appended as an extra node
+// (React's own nodes are never edited), so typing in the username box or
+// navigating away and back keeps working; a MutationObserver re-applies it
+// whenever the landing page re-renders.
 (function () {
   var STYLE_ID = 'ltb-emerald-preview-style';
   var OVERLAY_CLASS = 'ltb-emerald-preview';
@@ -15,23 +19,33 @@
     '.ltb-emerald-preview *{box-sizing:border-box}',
     '.ep-tap{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:linear-gradient(90deg,#047857,#10b981);color:#fff;font-size:8px;font-weight:800;letter-spacing:2px;box-shadow:0 4px 12px rgba(4,120,87,.35);animation:ep-pulse 2.2s ease-in-out infinite}',
     '.ep-profile{position:relative;width:96px;height:92px;margin-top:3px;flex:none}',
-    '.ep-feather{position:absolute;top:-9px;left:50%;width:42px;height:64px;margin-left:3px;z-index:0;transform:rotate(29deg);transform-origin:50% 100%;filter:drop-shadow(0 3px 5px rgba(4,120,87,.35))}',
+    '.ep-feather{position:absolute;top:-9px;left:50%;width:42px;height:64px;margin-left:3px;z-index:0;transform-origin:50% 100%;filter:drop-shadow(0 0 7px rgba(16,185,129,.65));animation:ep-sway 3.6s ease-in-out infinite alternate}',
     '.ep-ring{position:absolute;inset:0;z-index:1;animation:ep-spin 16s linear infinite}',
     '.ep-ring text{font-size:7.2px;font-weight:800;letter-spacing:1.6px;fill:#047857}',
-    '.ep-avatar{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;z-index:2;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:30px;line-height:1;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.96),rgba(209,250,229,.55) 72%);border:2px solid rgba(255,255,255,.92);box-shadow:0 10px 22px rgba(4,120,87,.28),inset 0 0 0 1px rgba(16,185,129,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:ep-bob 3.4s ease-in-out infinite}',
+    '.ep-avatar{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;z-index:2;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:30px;line-height:1;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.96),rgba(209,250,229,.55) 72%);border:2px solid rgba(255,255,255,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:ep-bob 3.4s ease-in-out infinite}',
     '.ep-name{margin-top:1px;font-size:17px;font-weight:800;letter-spacing:-.02em;color:#064e3b;line-height:1.15}',
     '.ep-handle{display:flex;align-items:center;gap:4px;margin-top:1px;font-size:11px;font-weight:600;color:#047857}',
     '.ep-pills{display:flex;gap:6px;margin-top:6px}',
     '.ep-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.66);border:1px solid rgba(5,150,105,.28);box-shadow:0 3px 9px rgba(6,95,70,.10);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:9.5px;font-weight:700;color:#065f46}',
     '.ep-heart{color:#e11d48}',
     '.ep-links{width:100%;margin-top:7px;display:flex;flex-direction:column;gap:5px}',
-    '.ep-btn{position:relative;height:31px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,255,255,.90),rgba(209,250,229,.60));border:1px solid rgba(5,150,105,.30);box-shadow:0 4px 12px rgba(6,95,70,.13);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;font-weight:750;color:#064e3b}',
-    '.ep-ic{position:absolute;left:7px;top:50%;width:23px;height:23px;margin-top:-11.5px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 2px 6px rgba(6,95,70,.18);font-size:12px;line-height:1;overflow:hidden}',
+    '.ep-btn{position:relative;overflow:hidden;height:31px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,255,255,.90),rgba(209,250,229,.60));border:1px solid rgba(5,150,105,.30);box-shadow:0 4px 12px rgba(6,95,70,.13);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;font-weight:750;color:#064e3b}',
+    '.ep-btn::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);animation:ep-shine 4.2s ease-in-out infinite}',
+    '.ep-btn:nth-child(2)::after{animation-delay:.35s}.ep-btn:nth-child(3)::after{animation-delay:.7s}.ep-btn:nth-child(4)::after{animation-delay:1.05s}.ep-btn:nth-child(5)::after{animation-delay:1.4s}.ep-btn:nth-child(6)::after{animation-delay:1.75s}',
+    '.ep-ic{position:absolute;left:7px;top:50%;width:23px;height:23px;margin-top:-11.5px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 2px 6px rgba(6,95,70,.18);font-size:12px;line-height:1;overflow:hidden;z-index:1}',
     '.ep-ic svg{width:23px;height:23px;display:block}',
+    '.ep-spark{position:absolute;z-index:3;font-size:12px;line-height:1;color:#059669;text-shadow:0 0 8px rgba(16,185,129,.8);animation:ep-twinkle 2.4s ease-in-out infinite}',
+    '.ep-big-heart{position:absolute;right:16px;top:148px;z-index:30;font-size:38px;line-height:1;filter:drop-shadow(0 6px 12px rgba(225,29,72,.45));opacity:0;animation:ep-heartpop 3.8s ease-in-out infinite}',
+    '.ep-mini-heart{position:absolute;z-index:29;font-size:15px;line-height:1;color:#f43f5e;opacity:0;animation:ep-heartfloat 3.8s ease-in-out infinite}',
     '@keyframes ep-spin{to{transform:rotate(360deg)}}',
-    '@keyframes ep-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}',
+    '@keyframes ep-sway{from{transform:rotate(23deg)}to{transform:rotate(34deg)}}',
+    '@keyframes ep-bob{0%,100%{transform:translateY(0);box-shadow:0 10px 22px rgba(4,120,87,.28),0 0 0 0 rgba(16,185,129,.35),inset 0 0 0 1px rgba(16,185,129,.25)}50%{transform:translateY(-3px);box-shadow:0 14px 26px rgba(4,120,87,.32),0 0 0 7px rgba(16,185,129,0),inset 0 0 0 1px rgba(16,185,129,.25)}}',
     '@keyframes ep-pulse{0%,100%{box-shadow:0 4px 12px rgba(4,120,87,.35)}50%{box-shadow:0 4px 18px rgba(16,185,129,.65)}}',
-    '@media (prefers-reduced-motion:reduce){.ep-ring,.ep-avatar,.ep-tap{animation:none}}'
+    '@keyframes ep-shine{0%,55%{left:-45%}85%,100%{left:115%}}',
+    '@keyframes ep-twinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0deg)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}',
+    '@keyframes ep-heartpop{0%,52%{opacity:0;transform:scale(.3) translateY(12px)}64%{opacity:1;transform:scale(1.4) translateY(0)}74%{opacity:1;transform:scale(1) translateY(-4px)}88%{opacity:1;transform:scale(1.08) translateY(-20px)}100%{opacity:0;transform:scale(1.12) translateY(-34px)}}',
+    '@keyframes ep-heartfloat{0%,58%{opacity:0;transform:translateY(8px) scale(.6)}72%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1.1)}}',
+    '@media (prefers-reduced-motion:reduce){.ep-ring,.ep-avatar,.ep-tap,.ep-feather,.ep-spark,.ep-big-heart,.ep-mini-heart,.ep-btn::after{animation:none}.ep-big-heart,.ep-mini-heart{display:none}}'
   ].join('\n');
 
   var feather =
@@ -74,6 +88,15 @@
     return '<div class="ep-btn"><span class="ep-ic">' + icons[label] + '</span>' + label + '</div>';
   }).join('');
 
+  var effects =
+    '<span class="ep-spark" style="left:24px;top:44px">\u2726</span>' +
+    '<span class="ep-spark" style="right:22px;top:76px;animation-delay:.7s;color:#d4a017">\u2726</span>' +
+    '<span class="ep-spark" style="left:18px;top:118px;animation-delay:1.3s">\u2726</span>' +
+    '<span class="ep-spark" style="right:28px;top:34px;animation-delay:1.8s;font-size:9px">\u2726</span>' +
+    '<span class="ep-mini-heart" style="right:52px;top:168px;animation-delay:.25s">\u2665</span>' +
+    '<span class="ep-mini-heart" style="right:8px;top:176px;animation-delay:.5s;font-size:12px">\u2665</span>' +
+    '<span class="ep-big-heart">\u2764\ufe0f</span>';
+
   var html =
     '<div class="ep-tap">\u2726 TAP TO ENTER</div>' +
     '<div class="ep-profile">' + feather + ring +
@@ -84,7 +107,7 @@
     '<span class="ep-pill">\ud83d\udc41 Views 12.4K</span>' +
     '<span class="ep-pill"><span class="ep-heart">\u2665</span> Likes 8.2K</span>' +
     '</div>' +
-    '<div class="ep-links">' + buttons + '</div>';
+    '<div class="ep-links">' + buttons + '</div>' + effects;
 
   function ensureStyle() {
     if (document.getElementById(STYLE_ID)) return;
