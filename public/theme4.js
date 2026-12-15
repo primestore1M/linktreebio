@@ -11,7 +11,7 @@
   var NEW_NAME = 'Emerald Peacock';
   var OLD_FX = 'Sunehri sky lanterns + pollen';
   var NEW_FX = 'Safed-hara mor-pankh theme';
-  var SRC = '/theme4-preview.html?v=emerald38'; /* original Part 2 Theme 4 file, admin-free */
+  var SRC = '/theme4-preview.html?v=emerald39'; /* original Part 2 Theme 4 file, admin-free */
   var captured = { profile: null, links: null, user: null };
   try {
     var origFetch = window.fetch;
@@ -256,7 +256,7 @@
       }, 350);
     }
   }
-  function transformProfile(box) { var route0 = location.pathname + location.hash; var isPublic0 = (location.pathname.length > 1) || route0.indexOf('/u/') > -1; var isDash0 = /dashboard|demo/.test(route0) || ([].some.call(document.querySelectorAll('button'), function(b){ return b.children.length === 0 && b.offsetParent !== null && b.textContent.indexOf('Analytics') > -1; })); if (!isPublic0 && !isDash0) return;
+  function transformProfile(box) { var route0 = location.pathname + location.hash; var isPublic0 = (location.pathname.length > 1) || route0.indexOf('/u/') > -1; var isDash0 = /dashboard|demo/.test(route0) || ([].some.call(document.querySelectorAll('button'), function(b){ return b.offsetParent !== null && b.textContent.indexOf('Analytics') > -1; })); if (!isPublic0 && !isDash0) return;
     if (box.dataset.t4frame) {
       var existing = box.querySelector('iframe[data-t4]');
       if (existing) { applyData(existing, box); return; }
@@ -264,7 +264,7 @@
     }
     var w = box.clientWidth, h = box.clientHeight;
     if (w < 240 || h < 300) return;
-    var inDash = /dashboard|demo/.test(location.pathname + location.hash) || ([].some.call(document.querySelectorAll('button'), function(b){ return b.children.length === 0 && b.offsetParent !== null && b.textContent.indexOf('Analytics') > -1; })); var compact = w < 300 || inDash;
+    var inDash = /dashboard|demo/.test(location.pathname + location.hash) || ([].some.call(document.querySelectorAll('button'), function(b){ return b.offsetParent !== null && b.textContent.indexOf('Analytics') > -1; })); var compact = w < 300 || inDash;
     var wrap = document.createElement('div');
     wrap.setAttribute('data-t4wrap', '1');
     wrap.style.cssText = 'position:relative;overflow:hidden;width:100%;' +
