@@ -2995,65 +2995,7 @@ button.stat.likes:focus-visible{outline:2.5px solid #ec4899;outline-offset:3px}
 <!-- ADMIN PANEL: profile photo par 3 baar tap ya long-press se khulta hai.
      Password file ke andar fixed hai — kisi bhi phone/browser par naya
      password banane ko nahi aayega, har jagah wahi ek password lagega. -->
-<div class="overlay" id="overlay">
-  <div class="panel" role="dialog" aria-modal="true" aria-label="Profile Edit">
-    <div id="pwScreen">
-      <h2>🔒 Profile Edit</h2>
-      <div class="sub">Apna password dalo, tabhi edit khulega</div>
-      <label for="pw1">Password</label>
-      <input type="password" id="pw1" autocomplete="current-password" placeholder="••••••••">
-      <div class="err" id="pwErr"></div>
-      <button class="pbtn" id="pwGo" type="button">Kholna hai 🔓</button>
-      <button class="pbtn ghost" id="pwClose" type="button">Band karo</button>
-      <div class="note">Ye password har phone aur har browser me ek hi hai. Naya password banane ka option kahin nahi aayega — bina sahi password ke koi profile edit nahi kar sakta.</div>
-    </div>
-    <div id="editScreen" style="display:none">
-      <h2>✏️ Profile Edit Karo</h2>
-      <div class="sub">Badlav karke Save dabao, page par turant dikhega</div>
-      <label>Profile Photo</label>
-      <div class="photorow">
-        <img id="editPhotoPreview" alt="Profile photo">
-        <label class="filebtn" for="photoFile">📷 Photo Badlo</label>
-        <input type="file" id="photoFile" accept="image/*" style="display:none">
-      </div>
-      <label for="fName">Naam</label>
-      <input type="text" id="fName" maxlength="40">
-      <label for="fHandle">Handle (@ wala naam)</label>
-      <input type="text" id="fHandle" maxlength="40">
-      <label for="fTaglines">Naam / Tagline (har line ek-ek karke type hokar badlegi)</label>
-      <textarea id="fTaglines"></textarea>
-      <div class="linkrow">
-        <div class="head"><b>🎵 Song</b>
-        <label class="switch" title="Song dikhana hai ya chhupana"><input type="checkbox" id="fSongShow" checked><i></i></label></div>
-        <label for="fSongName">Song ka naam</label>
-        <input type="text" id="fSongName" maxlength="60" placeholder="Jaise: Mera Song 🎵">
-        <label for="fSongUrl">Song ka link (direct MP3/audio link)</label>
-        <input type="url" id="fSongUrl" placeholder="https://.../song.mp3">
-        <label>Ya song file upload karo</label>
-        <div class="photorow">
-          <label class="filebtn" for="songFile">🎵 Song File Chuno</label>
-          <input type="file" id="songFile" accept="audio/*,.mp3,.m4a,.ogg,.wav" style="display:none">
-        </div>
-        <div class="note" id="songFileStatus" style="margin-top:8px"></div>
-        <div class="head" style="margin-top:14px"><b style="font-size:17px">▶️ Tap to Enter par gaana baje</b>
-        <label class="switch" title="Autoplay on/off"><input type="checkbox" id="fSongAutoplay" checked><i></i></label></div>
-        <div class="head" style="margin-top:14px"><b style="font-size:17px">🔁 Song loop par chale</b>
-        <label class="switch" title="Song khatam hokar phir se chale"><input type="checkbox" id="fSongLoop" checked><i></i></label></div>
-        <button class="pbtn ghost" id="songRemoveBtn" type="button">🗑️ Song Hata Do</button>
-        <div class="note">Link wala song har jagah chalega. File upload karoge to wo sirf is browser me save hogi.</div>
-      </div>
-      <div id="linkRows"></div>
-      <div class="err" id="editErr"></div>
-      <div class="okmsg" id="editOk"></div>
-      <button class="pbtn green" id="saveBtn" type="button">💾 Save Karo</button>
-      <button class="pbtn" id="downloadBtn" type="button">⬇️ Updated Page Download Karo</button>
-      <div class="note">Dhyan do: Save karne se badlav sirf is phone/browser me dikhega. Sab visitors ko dikhane ke liye <b>Updated Page Download</b> karke wo file hosting par dal do — phir sabko naya wala page dikhega. Password download wali file me bhi wahi purana wala rahega.</div>
-      <hr class="sep">
-      <button class="pbtn ghost" id="resetBtn" type="button">↩️ Original Profile Wapas Karo</button>
-      <button class="pbtn ghost" id="lockBtn" type="button">🔒 Lock Karo (band karo)</button>
-    </div>
-  </div>
-</div>
+
 
 <div class="big-heart" id="bigHeart" aria-hidden="true"><span class="bh-glow"></span><span class="bh-ring"></span><svg viewBox="0 0 24 24" focusable="false"><defs><linearGradient id="bigHeartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset=".38" stop-color="#f43f5e"/><stop offset=".72" stop-color="#db2777"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#bigHeartGrad)" stroke="rgba(255,255,255,.9)" stroke-width=".7"/><ellipse cx="7.6" cy="7.4" rx="2.5" ry="1.6" fill="rgba(255,255,255,.55)" transform="rotate(-24 7.6 7.4)"/></svg><span class="mini" style="--x:-150px;--y:-120px;--r:-24deg;--d:0.02s">❤</span><span class="mini" style="--x:150px;--y:-130px;--r:22deg;--d:0.05s">❤</span><span class="mini" style="--x:-185px;--y:-10px;--r:-14deg;--d:0.08s">💗</span><span class="mini" style="--x:185px;--y:-20px;--r:16deg;--d:0.04s">💗</span><span class="mini" style="--x:-120px;--y:120px;--r:-28deg;--d:0.1s">💖</span><span class="mini" style="--x:125px;--y:115px;--r:26deg;--d:0.07s">💖</span><span class="mini" style="--x:-55px;--y:-185px;--r:-10deg;--d:0.06s">❤</span><span class="mini" style="--x:60px;--y:-190px;--r:12deg;--d:0.09s">❤</span><span class="mini" style="--x:-190px;--y:85px;--r:-20deg;--d:0.12s">💗</span><span class="mini" style="--x:195px;--y:80px;--r:20deg;--d:0.11s">💗</span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3414,7 +3356,7 @@ function toast(msg){
   ['play','playing','pause','ended'].forEach(function(ev){song.addEventListener(ev,paint);});
   /* Admin wala khaas link (#sahil-edit) khule to parda beech me na aaye */
   var h='';try{h=decodeURIComponent(location.hash||'').toLowerCase();}catch(e){h=(location.hash||'').toLowerCase();}
-  if(h.indexOf('sahil-edit')!==-1||h==='#edit'){
+  if(false){
     entry.classList.add('gone');entry.setAttribute('aria-hidden','true');entry.removeAttribute('tabindex');
     return;
   }
@@ -3673,7 +3615,7 @@ function checkPassword(pw){
 var overlay=$('overlay');
 function showErr(id,msg){var e=$(id);e.textContent=msg;e.classList.add('show');}
 function hideMsg(id){$(id).classList.remove('show');}
-function openPanel(){
+function openPanel(){return; /* preview me admin panel band hai */
   overlay.classList.add('open');
   document.body.classList.add('panel-open');
   hideMsg('pwErr');hideMsg('editErr');hideMsg('editOk');
@@ -3732,7 +3674,7 @@ function closePanel(){
 })();
 function checkSecretEdit(){
   var h='';try{h=decodeURIComponent(location.hash||'').toLowerCase();}catch(e){h=(location.hash||'').toLowerCase();}
-  if(h.indexOf('sahil-edit')!==-1||h==='#edit')openPanel();
+  /* admin hash band */
 }
 window.addEventListener('hashchange',checkSecretEdit);
 window.addEventListener('pageshow',checkSecretEdit);
