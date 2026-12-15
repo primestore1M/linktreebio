@@ -42,7 +42,7 @@
       var overlay = document.createElement('div');
       overlay.className = OVERLAY_CLASS;
       var frame = document.createElement('iframe');
-      frame.src = '/theme4-preview.html';
+      frame.src = '/theme4-preview.html?v=noadmin1';
       frame.title = 'Emerald Peacock theme preview';
       frame.setAttribute('loading', 'eager');
       overlay.appendChild(frame);
