@@ -176,7 +176,7 @@
       if (ring) set(orbit, ring.slice(0, 72));
     }
     var typing = doc.getElementById('typed');
-    if (typing) set(typing, d.name);
+    if (typing) { /* original Part 2 typing line stays */ }
     var viewsEl = doc.getElementById('views');
     if (viewsEl && frame.dataset.t4views !== String(d.views)) {
       frame.dataset.t4views = String(d.views);
