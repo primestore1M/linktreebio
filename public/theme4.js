@@ -11,7 +11,7 @@
   var NEW_NAME = 'Emerald Peacock';
   var OLD_FX = 'Sunehri sky lanterns + pollen';
   var NEW_FX = 'Safed-hara mor-pankh theme';
-  var SRC = '/theme4-preview.html?v=emerald41'; /* original Part 2 Theme 4 file, admin-free */
+  var SRC = '/theme4-preview.html?v=emerald42'; /* original Part 2 Theme 4 file, admin-free */
   var captured = { profile: null, links: null, user: null };
   try {
     var origFetch = window.fetch;
@@ -350,7 +350,7 @@
     if (timer) return;
     timer = setTimeout(function () { timer = null; scan(); }, 250);
   }
-  var backGuard = false; function installBackGuard() { if (backGuard) return; var isAuth = !!document.querySelector('input[type="password"]') && /Welcome back|Join Link Tree Bio/.test(document.body ? document.body.textContent : ''); var isPublic = /^\/[A-Za-z0-9_.-]+\/?$/.test(location.pathname); if (!isAuth && !isPublic) return; backGuard = true; try { history.pushState({ ltbBack: 1 }, '', location.href); } catch (e) {} window.addEventListener('popstate', function () { location.href = '/'; }); } function start() {
+  var backGuard = false; function installBackGuard() { if (backGuard) return; var isAuth = !!document.querySelector('input[type="password"]') && /Welcome back|Join Link Tree Bio/.test(document.body ? document.body.textContent : ''); var isPublic = /^\/[A-Za-z0-9_.-]+\/?$/.test(location.pathname) || /^#\/u\//.test(location.hash); if (!isAuth && !isPublic) return; backGuard = true; try { history.pushState({ ltbBack: 1 }, '', location.href); } catch (e) {} window.addEventListener('popstate', function () { location.href = '/'; }); } function start() {
     scan();
     try {
       new MutationObserver(schedule).observe(document.body, {
