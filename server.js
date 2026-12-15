@@ -116,7 +116,7 @@ CREATE TABLE IF NOT EXISTS users(
   theme TEXT NOT NULL DEFAULT 'simple', theme_color TEXT NOT NULL DEFAULT '#ff2e7e',
   button_style TEXT NOT NULL DEFAULT 'pill-filled', font TEXT NOT NULL DEFAULT 'rounded',
   avatar_color TEXT NOT NULL DEFAULT '#ff2e7e', avatar_blob_key TEXT,
-  avatar_data_url TEXT, circle_text TEXT NOT NULL DEFAULT '',
+  avatar_data_url TEXT, circle_text TEXT NOT NULL DEFAULT '', typing_text TEXT NOT NULL DEFAULT '',
   plan TEXT NOT NULL DEFAULT 'free', plan_expires_at INTEGER,
   published INTEGER NOT NULL DEFAULT 0, views INTEGER NOT NULL DEFAULT 0,
   is_owner INTEGER NOT NULL DEFAULT 0, google_sub TEXT, email_normalized TEXT,
@@ -178,7 +178,7 @@ function addCol(t, name, ddl) {
     theme: "TEXT NOT NULL DEFAULT 'simple'", theme_color: "TEXT NOT NULL DEFAULT '#ff2e7e'",
     button_style: "TEXT NOT NULL DEFAULT 'simple-pill'", font: "TEXT NOT NULL DEFAULT 'rounded'",
     avatar_color: "TEXT NOT NULL DEFAULT '#ff2e7e'", avatar_blob_key: 'TEXT',
-    avatar_data_url: 'TEXT', circle_text: "TEXT NOT NULL DEFAULT ''",
+    avatar_data_url: 'TEXT', circle_text: "TEXT NOT NULL DEFAULT ''", typing_text: "TEXT NOT NULL DEFAULT ''",
     plan: "TEXT NOT NULL DEFAULT 'free'", plan_expires_at: 'INTEGER',
     published: 'INTEGER NOT NULL DEFAULT 0', views: 'INTEGER NOT NULL DEFAULT 0',
     is_owner: 'INTEGER NOT NULL DEFAULT 0', google_sub: 'TEXT', email_normalized: 'TEXT',
@@ -447,7 +447,7 @@ function pub(u) {
   return {
     username: u.username, email: u.email, displayName: u.display_name, bio: u.bio,
     theme: u.theme, buttonStyle: u.button_style, font: u.font, avatarColor: u.avatar_color,
-    avatarUrl: u.avatar_data_url || null, circleText: u.circle_text, plan: u.plan,
+    avatarUrl: u.avatar_data_url || null, circleText: u.circle_text, typingText: u.typing_text || '', plan: u.plan,
     planExpiresAt: iso(u.plan_expires_at), themeColor: u.theme_color,
     published: u.published === 1, views: u.views, isOwner: isOwnerUser(u),
     googleLinked: !!u.google_sub, hasPassword: !u.password_hash.startsWith('google:'),
@@ -1059,7 +1059,7 @@ const Actions = {
     return account(requireUser(tokenField(args.token)));
   },
 
-  updateProfile(args) {
+  updateTypingText(args) { const user = requireUser(tokenField(args.token)); const typingText = trimmed(args.typingText, 0, 300, 'Typing text bahut lamba hai'); run('UPDATE users SET typing_text=? WHERE id=?', typingText, user.id); return account(get('SELECT * FROM users WHERE id=?', user.id) || user); }, updateProfile(args) {
     const user = requireUser(tokenField(args.token));
     const displayName = trimmed(args.displayName, 1, 60, 'Apna naam daalo');
     const bio = trimmed(args.bio, 0, 160, 'Bio bahut lambi hai');
