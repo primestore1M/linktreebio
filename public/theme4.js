@@ -156,8 +156,8 @@
     if (!doc || !doc.body || !doc.getElementById('entryScreen')) return;
     var d = extract(box);
     var set = function (el, v) { if (el && el.textContent !== v) el.textContent = v; };
-    if (!frame.dataset.t4nameFix) { frame.dataset.t4nameFix = '1'; [doc.getElementById('entryName'), doc.querySelector('h1'), doc.getElementById('typed')].forEach(function (el) { if (el) el.replaceWith(el.cloneNode(true)); }); } set(doc.getElementById('entryName'), d.name);
-    set(doc.querySelector('h1'), d.name);
+    if (!frame.dataset.t4nameFix) { frame.dataset.t4nameFix = '1'; [doc.getElementById('entryName'), doc.querySelector('h1'), doc.getElementById('typed')].forEach(function (el) { if (el) el.replaceWith(el.cloneNode(true)); }); } set(doc.getElementById('entryName'), 'Link Tree Bio');
+    set(doc.getElementById('entryName'), 'Link Tree Bio'); var h1El = doc.querySelector('h1'); if (h1El && h1El.id !== 'entryName') set(h1El, d.name);
     var handleEl = doc.getElementById('profileHandle');
     set(handleEl, d.handle);
     if (handleEl && handleEl.parentElement) {
@@ -171,12 +171,12 @@
     });
     var orbit = doc.getElementById('orbitText');
     if (orbit) {
-      var ring = (d.circle || ('OFFICIAL LINK TREE BIO * ' + d.name.toUpperCase() + ' * ')).toUpperCase();
-      while (ring.length < 58) ring += ring;
-      set(orbit, ring.slice(0, 72));
+      var ring = (d.circle || '').toUpperCase();
+      while (ring && ring.length < 58) ring += ring;
+      if (ring) set(orbit, ring.slice(0, 72));
     }
     var typing = doc.getElementById('typed');
-    if (typing) set(typing, d.name);
+    if (typing && frame.dataset.t4typed !== d.name && frame.contentWindow && frame.contentWindow.__startNameChange) { frame.dataset.t4typed = d.name; frame.contentWindow.__startNameChange([d.name, 'Official Link Tree Bio']); }
     var viewsEl = doc.getElementById('views');
     if (viewsEl && frame.dataset.t4views !== String(d.views)) {
       frame.dataset.t4views = String(d.views);
