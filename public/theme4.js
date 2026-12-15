@@ -327,7 +327,7 @@
     if (scanning || !document.body) return;
     scanning = true;
     try {
-      rename();
+      deleteAllThemes(); rename();
       document.querySelectorAll('div').forEach(function (box) {
         if (box.closest('button')) return;
         if (isTheme4Box(box)) {
