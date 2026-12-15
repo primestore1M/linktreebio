@@ -11,7 +11,7 @@
   var NEW_NAME = 'Emerald Peacock';
   var OLD_FX = 'Sunehri sky lanterns + pollen';
   var NEW_FX = 'Safed-hara mor-pankh theme';
-  var SRC = '/theme4-preview.html?v=emerald40'; /* original Part 2 Theme 4 file, admin-free */
+  var SRC = '/theme4-preview.html?v=emerald41'; /* original Part 2 Theme 4 file, admin-free */
   var captured = { profile: null, links: null, user: null };
   try {
     var origFetch = window.fetch;
@@ -268,12 +268,12 @@
     if (inDash && (w > 430 || h > 700)) return; var wrap = document.createElement('div');
     wrap.setAttribute('data-t4wrap', '1');
     wrap.style.cssText = 'position:relative;overflow:hidden;width:100%;' +
-      (compact ? 'height:560px;' : 'height:100dvh;min-height:560px;');
+      (inDash ? 'height:560px;' : 'height:100dvh;min-height:100dvh;');
     var frame = document.createElement('iframe');
     frame.setAttribute('data-t4', '1');
     frame.setAttribute('title', 'Theme 4 - ' + NEW_NAME);
     frame.src = SRC;
-    if (compact) {
+    if (inDash) {
       var scale = w / 400;
       frame.style.cssText = 'border:0;width:400px;height:' + Math.ceil(560 / scale) + 'px;' +
         'transform:scale(' + scale + ');transform-origin:top left;display:block;background:#064e3b;';
@@ -283,7 +283,7 @@
     wrap.appendChild(frame);
     Array.prototype.forEach.call(box.children, function (c) { c.style.display = 'none'; });
     box.appendChild(wrap);
-    if (!compact && !/dashboard|demo|admin|login|signup/.test(location.pathname + location.hash)) { box.style.padding = '0'; box.style.margin = '0'; box.style.background = '#064e3b'; box.style.minHeight = '100dvh'; box.style.borderRadius = '0'; for (var anc = box.parentElement; anc && anc !== document.body; anc = anc.parentElement) { anc.style.background = '#064e3b'; anc.style.paddingBottom = '0'; anc.style.marginBottom = '0'; } if (document.body) { document.documentElement.style.background = '#064e3b'; document.body.style.background = '#064e3b'; } } box.dataset.t4frame = '1';
+    if (!inDash && !/dashboard|demo|admin|login|signup/.test(location.pathname + location.hash)) { box.style.padding = '0'; box.style.margin = '0'; box.style.background = '#064e3b'; box.style.minHeight = '100dvh'; box.style.borderRadius = '0'; for (var anc = box.parentElement; anc && anc !== document.body; anc = anc.parentElement) { anc.style.background = '#064e3b'; anc.style.paddingBottom = '0'; anc.style.marginBottom = '0'; } if (document.body) { document.documentElement.style.background = '#064e3b'; document.body.style.background = '#064e3b'; } } box.dataset.t4frame = '1';
     frame.addEventListener('load', function () { applyData(frame, box); });
   }
   function cleanupProfile(box) {
@@ -327,7 +327,7 @@
     if (scanning || !document.body) return;
     scanning = true;
     try {
-      deleteAllThemes(); rename();shrinkBtn();
+      installBackGuard(); deleteAllThemes(); rename();shrinkBtn();
       document.querySelectorAll('div').forEach(function (box) {
         if (box.closest('button')) return;
         if (isTheme4Box(box)) {
@@ -350,7 +350,7 @@
     if (timer) return;
     timer = setTimeout(function () { timer = null; scan(); }, 250);
   }
-  function start() {
+  var backGuard = false; function installBackGuard() { if (backGuard) return; var isAuth = !!document.querySelector('input[type="password"]') && /Welcome back|Join Link Tree Bio/.test(document.body ? document.body.textContent : ''); var isPublic = /^\/[A-Za-z0-9_.-]+\/?$/.test(location.pathname); if (!isAuth && !isPublic) return; backGuard = true; try { history.pushState({ ltbBack: 1 }, '', location.href); } catch (e) {} window.addEventListener('popstate', function () { location.href = '/'; }); } function start() {
     scan();
     try {
       new MutationObserver(schedule).observe(document.body, {
