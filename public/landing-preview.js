@@ -15,7 +15,7 @@
     '.ltb-emerald-preview *{box-sizing:border-box}',
     '.ep-tap{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:linear-gradient(90deg,#047857,#10b981);color:#fff;font-size:8px;font-weight:800;letter-spacing:2px;box-shadow:0 4px 12px rgba(4,120,87,.35);animation:ep-pulse 2.2s ease-in-out infinite}',
     '.ep-profile{position:relative;width:96px;height:92px;margin-top:3px;flex:none}',
-    '.ep-feather{position:absolute;top:-7px;left:50%;width:38px;height:58px;margin-left:5px;z-index:0;transform:rotate(26deg);transform-origin:50% 100%;filter:drop-shadow(0 3px 5px rgba(4,120,87,.35))}',
+    '.ep-feather{position:absolute;top:-9px;left:50%;width:42px;height:64px;margin-left:3px;z-index:0;transform:rotate(29deg);transform-origin:50% 100%;filter:drop-shadow(0 3px 5px rgba(4,120,87,.35))}',
     '.ep-ring{position:absolute;inset:0;z-index:1;animation:ep-spin 16s linear infinite}',
     '.ep-ring text{font-size:7.2px;font-weight:800;letter-spacing:1.6px;fill:#047857}',
     '.ep-avatar{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;z-index:2;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:30px;line-height:1;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.96),rgba(209,250,229,.55) 72%);border:2px solid rgba(255,255,255,.92);box-shadow:0 10px 22px rgba(4,120,87,.28),inset 0 0 0 1px rgba(16,185,129,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:ep-bob 3.4s ease-in-out infinite}',
@@ -65,8 +65,8 @@
     YouTube: '<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#ff0000"/><polygon points="10,8.8 15.8,12 10,15.2" fill="#fff"/></svg>',
     Facebook: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877f2"/><text x="12" y="17.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Arial,sans-serif">f</text></svg>',
     Telegram: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#229ed9"/><polygon points="5.5,11.8 18.8,5.6 15.2,18.6 11.4,14.2" fill="#fff"/></svg>',
-    WhatsApp: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25d366"/><text x="12" y="16.8" text-anchor="middle" font-size="11" fill="#fff">\u260e</text></svg>',
-    Twitter: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1da1f2"/><text x="12" y="16.5" text-anchor="middle" font-size="11">\ud83d\udc26</text></svg>'
+    WhatsApp: '<svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="#25d366"/><text x="12" y="16" text-anchor="middle" font-size="10" fill="#fff">\u260e</text></svg>',
+    Twitter: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8f5fe" stroke="#1da1f2" stroke-width="1.4"/><text x="12" y="17" text-anchor="middle" font-size="13">\ud83d\udc26</text></svg>'
   };
 
   var labels = ['Instagram', 'YouTube', 'Facebook', 'Telegram', 'WhatsApp', 'Twitter'];
