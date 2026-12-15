@@ -176,7 +176,7 @@
       set(orbit, ring.slice(0, 72));
     }
     var typing = doc.querySelector('.typing');
-    if (typing) set(typing, d.bio || d.handle);
+    if (typing && typing.tagName !== 'H1' && d.bio) set(typing, d.bio);
     var viewsEl = doc.getElementById('views');
     if (viewsEl && frame.dataset.t4views !== String(d.views)) {
       frame.dataset.t4views = String(d.views);
