@@ -1195,7 +1195,7 @@ const Actions = {
       published: true,
       profile: {
         username: user.username, displayName: user.display_name, bio: user.bio, theme: user.theme,
-        buttonStyle: user.theme === 'simple' ? 'simple-pill' : user.button_style, font: user.font, avatarColor: user.avatar_color,
+        buttonStyle: user.button_style, font: user.font, avatarColor: user.avatar_color,
         avatarUrl: user.avatar_data_url || null, circleText: user.circle_text, typingText: user.typing_text || '', plan: user.plan,
         themeColor: user.theme_color, published: true, views: user.views + 1,
       },
