@@ -1196,7 +1196,7 @@ const Actions = {
       profile: {
         username: user.username, displayName: user.display_name, bio: user.bio, theme: user.theme,
         buttonStyle: user.button_style, font: user.font, avatarColor: user.avatar_color,
-        avatarUrl: user.avatar_data_url || null, circleText: user.circle_text, plan: user.plan,
+        avatarUrl: user.avatar_data_url || null, circleText: user.circle_text, typingText: user.typing_text || '', plan: user.plan,
         themeColor: user.theme_color, published: true, views: user.views + 1,
       },
       links: rows.filter((l) => l.active === 1)
