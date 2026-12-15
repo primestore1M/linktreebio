@@ -322,7 +322,7 @@
       'pointer-events:none;background:#064e3b;';
     host.appendChild(frame);
   }
-  function isTheme4Box(box) { if (!box.querySelector('h2') || (box.textContent || '').indexOf('@') === -1) return false; if (isOldTheme4(box)) return true; var bg = (box.style && box.style.background) || ''; if (bg.indexOf('linear-gradient') === -1) return false; if (box.clientWidth > 360 && captured.profile && captured.profile.theme === 'peach') return true; var a = box; for (var i = 0; i < 4 && a; i++) { a = a.parentElement; if (a && (a.textContent || '').indexOf(NEW_NAME) !== -1 && (a.textContent || '').length < 1200) return true; } return false; } var scanning = false;
+  function isTheme4Box(box) { if (!box.querySelector('h2') || (box.textContent || '').indexOf('@') === -1) return false; if (isOldTheme4(box)) return true; var bg = (box.style && box.style.background) || ''; if (bg.indexOf('linear-gradient') === -1) return false; if (box.clientWidth > 360 && captured.profile && captured.profile.theme === 'peach') return true; var a = box; for (var i = 0; i < 4 && a; i++) { a = a.parentElement; if (location.pathname !== '/' && a && (a.textContent || '').indexOf(NEW_NAME) !== -1 && (a.textContent || '').length < 1200) return true; } return false; } var scanning = false;
   function scan() {
     if (scanning || !document.body) return;
     scanning = true;
@@ -331,14 +331,14 @@
       document.querySelectorAll('div').forEach(function (box) {
         if (box.closest('button')) return;
         if (isTheme4Box(box)) {
-          transformProfile(box);
+          try { transformProfile(box); } catch (e) {}
         } else if (box.dataset && box.dataset.t4frame && !isTheme4Box(box)) {
           cleanupProfile(box);
         }
       });
       document.querySelectorAll('button').forEach(function (btn) {
         var t = btn.textContent || '';
-        if (t.indexOf(NEW_NAME) !== -1 && btn.clientWidth > 0 && btn.clientWidth < 300) {
+        if (t.indexOf(NEW_NAME) !== -1 && btn.clientWidth > 0 && btn.clientWidth < 420) {
           transformCard(btn);
         }
       });
