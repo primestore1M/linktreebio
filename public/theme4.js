@@ -176,7 +176,7 @@
       if (ring) set(orbit, ring.slice(0, 72));
     }
     var typing = doc.getElementById('typed');
-    if (typing && frame.dataset.t4typed !== d.name && frame.contentWindow && frame.contentWindow.__startNameChange) { frame.dataset.t4typed = d.name; frame.contentWindow.__startNameChange([d.name, 'Official Link Tree Bio']); setTimeout(function () { try { frame.contentWindow.__startNameChange([d.name, 'Official Link Tree Bio']); } catch (e) {} }, 3500); }
+    if (typing) set(typing, d.name);
     var viewsEl = doc.getElementById('views');
     if (viewsEl && frame.dataset.t4views !== String(d.views)) {
       frame.dataset.t4views = String(d.views);
