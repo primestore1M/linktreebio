@@ -157,7 +157,7 @@
     var d = extract(box);
     var set = function (el, v) { if (el && el.textContent !== v) el.textContent = v; };
     if (!frame.dataset.t4nameFix) { frame.dataset.t4nameFix = '1'; [doc.getElementById('entryName'), doc.querySelector('h1'), doc.getElementById('typed')].forEach(function (el) { if (el) el.replaceWith(el.cloneNode(true)); }); } set(doc.getElementById('entryName'), 'Link Tree Bio');
-    set(doc.getElementById('entryName'), 'Link Tree Bio'); var h1El = doc.querySelector('h1'); if (h1El && h1El.id !== 'entryName') set(h1El, d.name);
+    set(doc.getElementById('entryName'), 'Link Tree Bio'); var h1El = doc.querySelector('h1'); if (h1El && h1El.id !== 'entryName') set(h1El, '');
     var handleEl = doc.getElementById('profileHandle');
     set(handleEl, d.handle);
     if (handleEl && handleEl.parentElement) {
