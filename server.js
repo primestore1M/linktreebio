@@ -468,7 +468,7 @@ function account(user) {
 function requireUser(token) {
   const session = get('SELECT * FROM sessions WHERE token=?', token);
   if (!session) fail('Session khatam ho gaya, dobara login karo');
-  if (now() - session.created_at > 30 * 24 * 60 * 60 * 1000) {
+  if (now() - session.created_at > 180 * 24 * 60 * 60 * 1000) {
     run('DELETE FROM sessions WHERE token=?', token);
     fail('Session khatam ho gaya, dobara login karo');
   }
@@ -1483,7 +1483,7 @@ const Actions = {
     requireAdmin(tokenField(args.token), unlockTokenField(args.unlockToken));
     const allUsers = all('SELECT * FROM users ORDER BY created_at DESC, id DESC LIMIT 500');
     const users = allUsers.map((u) => applyPlanExpiry(u));
-    const sessionCutoff = now() - 30 * 24 * 60 * 60 * 1000;
+    const sessionCutoff = now() - 180 * 24 * 60 * 60 * 1000;
     const activeSessions = all('SELECT * FROM sessions WHERE created_at>?', sessionCutoff);
     const historyRows = all('SELECT * FROM login_history ORDER BY created_at DESC, id DESC LIMIT 2000');
     const linkRows = all('SELECT user_id FROM links');
