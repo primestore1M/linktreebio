@@ -156,7 +156,7 @@
     if (!doc || !doc.body || !doc.getElementById('entryScreen')) return;
     var d = extract(box);
     var set = function (el, v) { if (el && el.textContent !== v) el.textContent = v; };
-    if (!frame.dataset.t4nameFix) { frame.dataset.t4nameFix = '1'; [doc.getElementById('entryName'), doc.querySelector('h1'), doc.querySelector('.typing')].forEach(function (el) { if (el) el.replaceWith(el.cloneNode(true)); }); } set(doc.getElementById('entryName'), d.name);
+    if (!frame.dataset.t4nameFix) { frame.dataset.t4nameFix = '1'; [doc.getElementById('entryName'), doc.querySelector('h1'), doc.getElementById('typed')].forEach(function (el) { if (el) el.replaceWith(el.cloneNode(true)); }); } set(doc.getElementById('entryName'), d.name);
     set(doc.querySelector('h1'), d.name);
     var handleEl = doc.getElementById('profileHandle');
     set(handleEl, d.handle);
@@ -175,7 +175,7 @@
       while (ring.length < 58) ring += ring;
       set(orbit, ring.slice(0, 72));
     }
-    var typing = doc.querySelector('.typing');
+    var typing = doc.getElementById('typed');
     if (typing) set(typing, d.name);
     var viewsEl = doc.getElementById('views');
     if (viewsEl && frame.dataset.t4views !== String(d.views)) {
