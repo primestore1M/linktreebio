@@ -247,7 +247,7 @@
         else if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
       }, true);
     }
-    var entry = doc.getElementById('entryScreen');
+    var avImg = doc.getElementById('avatarImg'); if (avImg && !frame.dataset.t4size) { frame.dataset.t4size = '1'; var avWrap = avImg.closest('.avatar-wrap') || (avImg.parentElement && avImg.parentElement.parentElement); if (avWrap) { avWrap.style.transform = 'scale(0.8)'; avWrap.style.transformOrigin = 'center top'; avWrap.style.marginBottom = '-42px'; } } var entry = doc.getElementById('entryScreen');
     if (entry && !frame.dataset.t4entered) {
       frame.dataset.t4entered = '1';
       try { entry.click(); } catch (e) {}
