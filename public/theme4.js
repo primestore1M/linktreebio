@@ -156,7 +156,7 @@
     if (!doc || !doc.body || !doc.getElementById('entryScreen')) return;
     var d = extract(box);
     var set = function (el, v) { if (el && el.textContent !== v) el.textContent = v; };
-    set(doc.getElementById('entryName'), d.name);
+    if (!frame.dataset.t4nameFix) { frame.dataset.t4nameFix = '1'; [doc.getElementById('entryName'), doc.querySelector('h1')].forEach(function (el) { if (el) el.replaceWith(el.cloneNode(true)); }); } set(doc.getElementById('entryName'), d.name);
     set(doc.querySelector('h1'), d.name);
     var handleEl = doc.getElementById('profileHandle');
     set(handleEl, d.handle);
@@ -379,7 +379,7 @@
       doc.documentElement.dataset.t4noadmin = '1';
       var block = function (ev) {
         var t = ev.target;
-        if (t && t.closest && t.closest('#avatarImg,#entryAvatar,.avatar,.avatar-wrap,.entry-avatar')) {
+        if (t && t.closest && !t.closest('#entryScreen') && t.closest('#avatarImg,.avatar,.avatar-wrap')) {
           if (frame.dataset.t4entered || frame.hasAttribute('data-t4card-frame')) {
             ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
           }
