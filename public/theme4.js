@@ -256,7 +256,7 @@
       }, 350);
     }
   }
-  function transformProfile(box) {
+  function transformProfile(box) { var route0 = location.pathname + location.hash; var isPublic0 = (location.pathname.length > 1) || route0.indexOf('/u/') > -1; var isDash0 = /dashboard|demo/.test(route0) || (document.body && /Analytics/.test(document.body.textContent || '') && /Account/.test(document.body.textContent || '')); if (!isPublic0 && !isDash0) return;
     if (box.dataset.t4frame) {
       var existing = box.querySelector('iframe[data-t4]');
       if (existing) { applyData(existing, box); return; }
