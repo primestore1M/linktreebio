@@ -11,7 +11,7 @@
   var NEW_NAME = 'Emerald Peacock';
   var OLD_FX = 'Sunehri sky lanterns + pollen';
   var NEW_FX = 'Emerald peacock feather + golden mandala';
-  var SRC = '/theme4-preview.html?v=noadmin1';
+  var SRC = 'about:blank'; /* old Theme 4 cleared; new file not added yet */
   var captured = { profile: null, links: null, user: null };
   try {
     var origFetch = window.fetch;
@@ -322,7 +322,7 @@
       'pointer-events:none;background:#064e3b;';
     host.appendChild(frame);
   }
-  function isTheme4Box(box) { if (!box.querySelector('h2') || (box.textContent || '').indexOf('@') === -1) return false; if (isOldTheme4(box)) { var inner = Array.prototype.some.call(box.querySelectorAll('div'), function (d) { return isOldTheme4(d) && d.querySelector('h2'); }); return !inner; } var bg = (box.style && box.style.background) || ''; if (bg.indexOf('linear-gradient') === -1) return false; if (box.clientWidth > 360 && captured.profile && /peach|theme4|emerald/i.test(captured.profile.theme || '')) return true; var a = box; for (var i = 0; i < 4 && a; i++) { a = a.parentElement; if (location.pathname !== '/' && a && (a.textContent || '').indexOf(NEW_NAME) !== -1 && (a.textContent || '').length < 1200) return true; } return false; } var scanning = false;
+  function isTheme4Box(box) { if (!(box.querySelector('h2') || box.querySelector('h1')) || (box.textContent || '').indexOf('@') === -1) return false; if (isOldTheme4(box)) { var inner = Array.prototype.some.call(box.querySelectorAll('div'), function (d) { return isOldTheme4(d) && d.querySelector('h2'); }); return !inner; } var bg = (box.style && box.style.background) || ''; if (bg.indexOf('linear-gradient') === -1) return false; if (box.clientWidth > 360 && captured.profile && (/peach|theme4|emerald/i.test(captured.profile.theme || '') || (captured.profile.username && (location.pathname + location.hash).indexOf(captured.profile.username) !== -1))) return true; var a = box; for (var i = 0; i < 4 && a; i++) { a = a.parentElement; if (location.pathname !== '/' && a && (a.textContent || '').indexOf(NEW_NAME) !== -1 && (a.textContent || '').length < 1200) return true; } return false; } var scanning = false;
   function scan() {
     if (scanning || !document.body) return;
     scanning = true;
