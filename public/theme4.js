@@ -247,12 +247,12 @@
         else if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
       }, true);
     }
-    var avImg = doc.getElementById('avatarImg'); if (avImg && !frame.dataset.t4size) { frame.dataset.t4size = '1'; var avWrap = avImg.closest('.avatar-wrap') || (avImg.parentElement && avImg.parentElement.parentElement); if (avWrap) { avWrap.style.transform = 'scale(0.8)'; avWrap.style.transformOrigin = 'center top'; avWrap.style.marginBottom = '-42px'; } } var entry = doc.getElementById('entryScreen');
+    var entry = doc.getElementById('entryScreen');
     if (entry && !frame.dataset.t4entered) {
       frame.dataset.t4entered = '1';
-      try { entry.click(); } catch (e) {}
+      /* entry screen stays exactly as Part 2 Theme 4; visitor taps to enter */
       setTimeout(function () {
-        doc.querySelectorAll('audio').forEach(function (au) { try { au.pause(); } catch (e) {} }); frame.style.opacity = '1';
+        
       }, 350);
     }
   }
@@ -276,9 +276,9 @@
     if (compact) {
       var scale = w / 400;
       frame.style.cssText = 'border:0;width:400px;height:' + Math.ceil(560 / scale) + 'px;' +
-        'transform:scale(' + scale + ');transform-origin:top left;display:block;background:#064e3b;opacity:0;transition:opacity .3s;';
+        'transform:scale(' + scale + ');transform-origin:top left;display:block;background:#064e3b;';
     } else {
-      frame.style.cssText = 'border:0;width:100%;height:100%;display:block;background:#064e3b;opacity:0;transition:opacity .3s;';
+      frame.style.cssText = 'border:0;width:100%;height:100%;display:block;background:#064e3b;';
     }
     wrap.appendChild(frame);
     Array.prototype.forEach.call(box.children, function (c) { c.style.display = 'none'; });
