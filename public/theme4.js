@@ -11,7 +11,7 @@
   var NEW_NAME = 'Emerald Peacock';
   var OLD_FX = 'Sunehri sky lanterns + pollen';
   var NEW_FX = 'Safed-hara mor-pankh theme';
-  var SRC = '/theme4-preview.html?v=emerald35'; /* original Part 2 Theme 4 file, admin-free */
+  var SRC = '/theme4-preview.html?v=emerald36'; /* original Part 2 Theme 4 file, admin-free */
   var captured = { profile: null, links: null, user: null };
   try {
     var origFetch = window.fetch;
@@ -153,7 +153,7 @@
   function applyData(frame, box) {
     var doc;
     try { doc = frame.contentDocument; } catch (e) { return; }
-    if (!doc || !doc.body) return; if (!doc.getElementById('entryScreen')) { var pd = extract(box); var sig2 = JSON.stringify(pd); if (frame.dataset.plainSig !== sig2) { frame.dataset.plainSig = sig2; doc.body.style.cssText = 'margin:0;padding:32px 20px;font-family:Arial,sans-serif;background:#ffffff;color:#111111;text-align:center;'; doc.body.innerHTML = ''; var h = doc.createElement('h1'); h.textContent = ''; h.style.cssText = 'font-size:24px;margin:0 0 6px;'; doc.body.appendChild(h); var hp = doc.createElement('p'); hp.textContent = pd.handle || ''; hp.style.cssText = 'margin:0 0 24px;color:#555555;'; doc.body.appendChild(hp); (pd.links || []).forEach(function (l) { var a = doc.createElement('a'); a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = l.title; a.style.cssText = 'display:block;max-width:420px;margin:0 auto 12px;padding:14px;border:1px solid #cccccc;border-radius:8px;color:#111111;text-decoration:none;'; doc.body.appendChild(a); }); } return; }
+    if (!doc || !doc.body) return; if (!doc.getElementById('entryScreen')) { return; } if (false) { var pd = extract(box); var sig2 = JSON.stringify(pd); if (frame.dataset.plainSig !== sig2) { frame.dataset.plainSig = sig2; doc.body.style.cssText = 'margin:0;padding:32px 20px;font-family:Arial,sans-serif;background:#ffffff;color:#111111;text-align:center;'; doc.body.innerHTML = ''; var h = doc.createElement('h1'); h.textContent = ''; h.style.cssText = 'font-size:24px;margin:0 0 6px;'; doc.body.appendChild(h); var hp = doc.createElement('p'); hp.textContent = pd.handle || ''; hp.style.cssText = 'margin:0 0 24px;color:#555555;'; doc.body.appendChild(hp); (pd.links || []).forEach(function (l) { var a = doc.createElement('a'); a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = l.title; a.style.cssText = 'display:block;max-width:420px;margin:0 auto 12px;padding:14px;border:1px solid #cccccc;border-radius:8px;color:#111111;text-decoration:none;'; doc.body.appendChild(a); }); } return; }
     var d = extract(box);
     var set = function (el, v) { if (el && el.textContent !== v) el.textContent = v; };
     if (!frame.dataset.t4nameFix) { frame.dataset.t4nameFix = '1'; [doc.getElementById('entryName'), doc.querySelector('h1'), doc.getElementById('typed')].forEach(function (el) { if (el) el.replaceWith(el.cloneNode(true)); }); } set(doc.getElementById('entryName'), 'Link Tree Bio');
