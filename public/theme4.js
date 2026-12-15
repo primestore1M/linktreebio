@@ -62,8 +62,8 @@
   }
   function isOldTheme4(el) {
     if (!el || !el.style) return false;
-    var bg = (el.style.background || '') + ' ' + (el.style.backgroundImage || '');
-    return (bg.indexOf('255, 248, 238') !== -1 && bg.indexOf('253, 186, 116') !== -1) ||
+    var bg = ((el.style.background || '') + ' ' + (el.style.backgroundImage || '')).replace(/\s+/g, '');
+    return (bg.indexOf('255,248,238') !== -1 && bg.indexOf('253,186,116') !== -1) ||
            (bg.indexOf('#fff8ee') !== -1 && bg.indexOf('#fdba74') !== -1);
   }
   function txt(el) { return el ? (el.textContent || '').trim() : ''; }
@@ -295,7 +295,7 @@
     delete box.dataset.t4frame;
   }
   function transformCard(btn) {
-    if (btn.dataset.t4card) return;
+    if (btn.dataset.t4card && btn.querySelector('iframe[data-t4card-frame]')) return;
     var mini = null;
     btn.querySelectorAll('span,div').forEach(function (el) {
       if (!mini && isOldTheme4(el) && el.clientHeight >= 140 && el.clientWidth >= 90) mini = el;
