@@ -63,8 +63,8 @@
   function isOldTheme4(el) {
     if (!el || !el.style) return false;
     var bg = ((el.style.background || '') + ' ' + (el.style.backgroundImage || '')).replace(/\s+/g, '');
-    return (bg.indexOf('255,248,238') !== -1 && bg.indexOf('253,186,116') !== -1) ||
-           (bg.indexOf('#fff8ee') !== -1 && bg.indexOf('#fdba74') !== -1);
+    return (bg.indexOf('255,237,213') !== -1 && bg.indexOf('253,186,116') !== -1) ||
+           (bg.indexOf('#ffedd5') !== -1 && bg.indexOf('#fdba74') !== -1);
   }
   function txt(el) { return el ? (el.textContent || '').trim() : ''; }
   function extract(box) {
