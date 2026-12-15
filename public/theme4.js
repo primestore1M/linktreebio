@@ -11,7 +11,7 @@
   var NEW_NAME = 'Emerald Peacock';
   var OLD_FX = 'Sunehri sky lanterns + pollen';
   var NEW_FX = 'Safed-hara mor-pankh theme';
-  var SRC = '/theme4-preview.html?v=emerald39'; /* original Part 2 Theme 4 file, admin-free */
+  var SRC = '/theme4-preview.html?v=emerald40'; /* original Part 2 Theme 4 file, admin-free */
   var captured = { profile: null, links: null, user: null };
   try {
     var origFetch = window.fetch;
@@ -265,7 +265,7 @@
     var w = box.clientWidth, h = box.clientHeight;
     if (w < 240 || h < 300) return;
     var inDash = /dashboard|demo/.test(location.pathname + location.hash) || ([].some.call(document.querySelectorAll('button'), function(b){ return b.offsetParent !== null && b.textContent.indexOf('Analytics') > -1; })); var compact = w < 300 || inDash;
-    var wrap = document.createElement('div');
+    if (inDash && (w > 430 || h > 700)) return; var wrap = document.createElement('div');
     wrap.setAttribute('data-t4wrap', '1');
     wrap.style.cssText = 'position:relative;overflow:hidden;width:100%;' +
       (compact ? 'height:560px;' : 'height:100dvh;min-height:560px;');
