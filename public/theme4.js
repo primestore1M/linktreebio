@@ -8,9 +8,9 @@
 (function () {
   'use strict';
   var OLD_NAME = 'Peach Lanterns';
-  var NEW_NAME = 'Emerald Peacock';
+  var NEW_NAME = 'Peach Lanterns';
   var OLD_FX = 'Sunehri sky lanterns + pollen';
-  var NEW_FX = 'Emerald peacock feather + golden mandala';
+  var NEW_FX = 'Sunehri sky lanterns + pollen';
   var SRC = 'about:blank'; /* theme removed; no theme file loaded */
   var captured = { profile: null, links: null, user: null };
   try {
