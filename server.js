@@ -1188,7 +1188,7 @@ const Actions = {
     if (!found) return { found: false, published: false, profile: null, links: [] };
     const user = applyPlanExpiry(found);
     if (user.published !== 1) return { found: true, published: false, profile: null, links: [] };
-    run('UPDATE users SET views=views+1 WHERE id=?', user.id);
+    setTimeout(() => { try { run('UPDATE users SET views=views+1 WHERE id=?', user.id); } catch (e) { console.error('views update:', e.message); } }, 1200);
     const rows = all('SELECT * FROM links WHERE user_id=? ORDER BY sort_order ASC, id ASC', user.id);
     return {
       found: true,
