@@ -16,3 +16,8 @@ section#themes button>div{height:440px!important}
 section#themes button>div>span{left:12px!important;top:12px!important;z-index:5!important}
 section#themes button::after{content:'Theme 4 \00B7 Emerald Peacock\A Safed-hara mor-pankh theme';position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;font-weight:800;font-size:16px;line-height:1.5;white-space:pre-line;text-shadow:0 1px 8px rgba(0,0,0,.45);pointer-events:none}
 @media(max-width:640px){section#themes button{min-height:500px}section#themes button>div{height:400px!important}}
+section#themes button{min-height:500px}
+section#themes button>div{height:400px!important}
+section#themes button iframe{transform:scale(.92)!important;top:-46px!important;left:-14px!important}
+section#themes button span{margin-left:14px!important;margin-top:10px!important}
+@media(max-width:640px){section#themes button{min-height:470px}section#themes button>div{height:372px!important}}
