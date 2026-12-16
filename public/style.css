@@ -93,3 +93,9 @@ section#themes button[data-ltb-theme="5"]::after{color:#ffffff!important}
 
 
 
+section#themes button>span>div,section#themes button>div>div{display:none!important}
+section#themes button iframe{position:absolute!important;z-index:5!important}
+section#themes button>span>span,section#themes button>div>span{z-index:6!important}
+
+
+
