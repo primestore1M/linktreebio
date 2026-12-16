@@ -8,3 +8,11 @@ html.ltb-scrolling .aurora-blob,html.ltb-scrolling .floaty,html.ltb-scrolling .c
 header nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-color:rgba(255,255,255,.98)!important}
 @media(hover:none){section#themes button{transition:none!important;transform:none!important}}
 section#themes button{contain:layout paint}
+
+/* Landing Emerald card full size (2026-12-16): only one theme card remains in the grid, so centre it at proper phone-card size with name/detail visible and PRO badge inside. Preview inside stays the real Theme 4 iframe. */
+section#themes .grid{grid-template-columns:min(360px,100%)!important;justify-content:center!important}
+section#themes button{min-height:540px;padding:12px!important}
+section#themes button>div{height:440px!important}
+section#themes button>div>span{left:12px!important;top:12px!important;z-index:5!important}
+section#themes button::after{content:'Theme 4 \00B7 Emerald Peacock\A Safed-hara mor-pankh theme';position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;font-weight:800;font-size:16px;line-height:1.5;white-space:pre-line;text-shadow:0 1px 8px rgba(0,0,0,.45);pointer-events:none}
+@media(max-width:640px){section#themes button{min-height:500px}section#themes button>div{height:400px!important}}
