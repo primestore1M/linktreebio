@@ -1567,7 +1567,7 @@ function serveFile(req, res, file) { const gz = /gzip/.test(req.headers['accept-
   const ext = path.extname(file).toLowerCase();
   res.writeHead(200, {
     'Content-Type': MIME[ext] || 'application/octet-stream',
-    'Cache-Control': ext === '.html' ? 'no-store, no-cache, must-revalidate' : 'public, max-age=3600', ...(gz ? { 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' } : {}),
+    'Cache-Control': ext === '.html' && !/(theme[45]-preview|sahil-profile-part-2-theme-5)\.html$/.test(file) ? 'no-store, no-cache, must-revalidate' : 'public, max-age=3600', ...(gz ? { 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' } : {}),
   });
   if (req.method === 'HEAD') return res.end();
   const stream = fs.createReadStream(file); if (gz) stream.pipe(zlib.createGzip()).pipe(res); else stream.pipe(res);
@@ -1627,7 +1627,7 @@ const server = http.createServer(async (req, res) => {
   }
   let decoded;
   try { decoded = decodeURIComponent(pathname); } catch (e) { decoded = pathname; }
-  const rel = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
+  let rel = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, ''); if (rel === 'theme5-preview.html') rel = 'sahil-profile-part-2-theme-5.html'; /* Theme 5 website copy name; original file */
   const file = path.normalize(path.join(PUBLIC_DIR, rel));
   if (file.startsWith(PUBLIC_DIR + path.sep) || file === PUBLIC_DIR) {
     try {
