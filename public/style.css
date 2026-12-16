@@ -49,3 +49,7 @@ section#themes button[data-ltb-theme="5"]::after{color:#ffffff!important}
 
 section#themes button{min-height:345px!important}section#themes button>div{height:240px!important}section#themes button iframe{transform:scale(.60)!important;top:2px!important;left:50%!important;margin-left:-120px!important}section#themes button::after{bottom:12px!important}
 
+/* Landing theme cards side by side on phone too (2026-12-16): left Theme 4, right Theme 5, small cards, full preview */
+@media(max-width:640px){section#themes .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}section#themes button{min-height:252px!important;padding:8px!important}section#themes button>div{height:152px!important}section#themes button>div>span{left:8px!important;top:8px!important;margin:0!important}section#themes button iframe{transform:scale(.35)!important;top:2px!important;left:50%!important;margin-left:-70px!important}section#themes button::after{font-size:12px!important;line-height:1.35!important;bottom:10px!important;left:6px!important;right:6px!important}}
+
+
