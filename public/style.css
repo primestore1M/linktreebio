@@ -81,3 +81,15 @@ section#themes button[data-ltb-theme="5"]::after{color:#111827!important}
 
 
 
+/* Mini phone screen fill fix (2026-12-16): preview host fills phone, name below preview */
+section#themes button{margin-bottom:14px!important}
+section#themes button>span,section#themes button>div{position:absolute!important;top:8px!important;left:8px!important;right:8px!important;bottom:66px!important;height:auto!important;max-height:none!important;display:block!important;border-radius:27px!important;overflow:hidden!important}
+section#themes button::after{top:auto!important;bottom:10px!important;margin-top:0!important;left:8px!important;right:8px!important;color:#ffffff!important}
+section#themes button[data-ltb-theme="5"]::after{color:#ffffff!important}
+@media(max-width:640px){section#themes button>span,section#themes button>div{border-radius:23px!important;bottom:62px!important}}
+
+
+
+
+
+
