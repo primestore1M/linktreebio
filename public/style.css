@@ -23,3 +23,5 @@ section#themes button span{margin-left:14px!important;margin-top:10px!important}
 @media(max-width:640px){section#themes button{min-height:470px}section#themes button>div{height:372px!important}}
 section#themes button iframe{transform:scale(1.18)!important;top:-118px!important;left:-62px!important}
 
+section#themes button iframe{transform:scale(.92)!important;top:-46px!important;left:-14px!important}
+
