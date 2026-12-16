@@ -19,7 +19,7 @@
 const http = require('http');
 const crypto = require('crypto');
 const path = require('path');
-const fs = require('fs');
+const fs = require('fs'); const zlib = require('zlib');
 
 let DatabaseSync;
 try { ({ DatabaseSync } = require('node:sqlite')); }
@@ -1563,14 +1563,14 @@ function sendJson(res, status, obj) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(body);
 }
-function serveFile(req, res, file) {
+function serveFile(req, res, file) { const gz = /gzip/.test(req.headers['accept-encoding'] || '') && ['.html','.js','.mjs','.css','.json','.svg','.txt','.xml','.webmanifest'].includes(path.extname(file).toLowerCase());
   const ext = path.extname(file).toLowerCase();
   res.writeHead(200, {
     'Content-Type': MIME[ext] || 'application/octet-stream',
-    'Cache-Control': ext === '.html' ? 'no-store, no-cache, must-revalidate' : 'public, max-age=3600',
+    'Cache-Control': ext === '.html' ? 'no-store, no-cache, must-revalidate' : 'public, max-age=3600', ...(gz ? { 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' } : {}),
   });
   if (req.method === 'HEAD') return res.end();
-  fs.createReadStream(file).pipe(res);
+  const stream = fs.createReadStream(file); if (gz) stream.pipe(zlib.createGzip()).pipe(res); else stream.pipe(res);
 }
 const server = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
