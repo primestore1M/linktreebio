@@ -41,3 +41,9 @@ section#themes button[data-ltb-theme="5"]::after{content:'Theme 5 \00B7 Diamond 
 
 
 
+button[data-ltb-theme="5"]{background:linear-gradient(160deg,#03020c,#1e1b4b 45%,#155e75 75%,#0e7490)!important;border-color:rgba(34,211,238,.65)!important}
+button[data-ltb-theme="5"]>span:not([class*="bg-"]){color:#ffffff!important}
+section#themes button[data-ltb-theme="5"]::after{color:#ffffff!important}
+
+
+
