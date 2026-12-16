@@ -161,3 +161,6 @@ main button[aria-label="Gol button lagao"],main button[aria-label="Outline butto
 main *:has(>button[aria-label="Gol button lagao"]){display:block!important;width:100%!important;box-sizing:border-box!important}
 .ltb-free-line{margin:14px 0 10px!important;line-height:1.5!important}
 .ltb-btn-tag{margin:8px 0!important;line-height:1.4!important}
+
+/* No flicker: button cards stable */
+main button[aria-label="Gol button lagao"],main button[aria-label="Outline button lagao"],main button[aria-label="Chaukor button lagao"],main button[aria-label="Paid signature button lagao"]{transition:none!important;animation:none!important;transform:none!important;will-change:auto!important}
