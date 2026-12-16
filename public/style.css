@@ -142,3 +142,4 @@ section#themes button[data-ltb-theme="5"] iframe{height:980px!important}
 /* Theme 4 landing preview fills frame, no green strip */
 section#themes button[data-ltb-theme="4"]>span,section#themes button[data-ltb-theme="4"]>div{background:linear-gradient(180deg,#d1fae5,#5eead4 55%,#14b8a6)!important}
 section#themes button[data-ltb-theme="4"] iframe{height:980px!important}
+/* Gallery photo never on website background */body{background-image:none!important}
