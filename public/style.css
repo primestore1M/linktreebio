@@ -155,3 +155,9 @@ section#themes button[data-ltb-theme="4"] iframe{height:980px!important}
 /* Free buttons small, one line */
 .ltb-free-btn{display:inline-block!important;width:calc(33.333% - 8px)!important;vertical-align:top!important;margin:0 4px 8px 0!important;padding:8px 4px!important;min-height:0!important;box-sizing:border-box!important}
 @media(max-width:640px){.ltb-free-btn{width:calc(33.333% - 6px)!important;margin:0 3px 6px 0!important;padding:6px 2px!important;font-size:11px!important}.ltb-free-btn *{font-size:11px!important}}
+
+/* Stable free buttons from first paint, no flicker/shrink */
+main button[aria-label="Gol button lagao"],main button[aria-label="Outline button lagao"],main button[aria-label="Chaukor button lagao"]{display:inline-block!important;width:calc(33.333% - 8px)!important;vertical-align:top!important;margin:0 4px 8px 0!important;padding:8px 4px!important;min-height:0!important;box-sizing:border-box!important;transition:none!important;animation:none!important}
+main *:has(>button[aria-label="Gol button lagao"]){display:block!important;width:100%!important;box-sizing:border-box!important}
+.ltb-free-line{margin:14px 0 10px!important;line-height:1.5!important}
+.ltb-btn-tag{margin:8px 0!important;line-height:1.4!important}
