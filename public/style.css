@@ -47,3 +47,5 @@ section#themes button[data-ltb-theme="5"]::after{color:#ffffff!important}
 
 
 
+section#themes button{min-height:345px!important}section#themes button>div{height:240px!important}section#themes button iframe{transform:scale(.60)!important;top:2px!important;left:50%!important;margin-left:-120px!important}section#themes button::after{bottom:12px!important}
+
