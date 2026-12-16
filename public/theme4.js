@@ -394,3 +394,45 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', guard);
   else guard();(function(){try{var cache={},innerFetch=window.fetch;window.fetch=function(input,init){var url=typeof input==='string'?input:(input&&input.url)||'';var act='',user='';try{var b=init&&init.body?JSON.parse(init.body):null;if(b){act=b.action||'';user=b.username||(b.args&&b.args.username)||'';}}catch(e){}if(url.indexOf('/actions')!==-1&&act==='getPublicPage'&&user){var c=cache[String(user).toLowerCase()];if(c&&Date.now()-c.t<120000)return Promise.resolve(new Response(c.text,{status:200,headers:{'Content-Type':'application/json'}}));}var p;if(act==='me'){try{var mc=JSON.parse(localStorage.getItem('ltbMeCache')||'null');var tok=(b&&b.args&&b.args.token)||'';if(mc&&mc.tok===tok&&Date.now()-mc.t<300000){innerFetch.apply(this,arguments).then(function(res){res.clone().text().then(function(text){try{var jj=JSON.parse(text);if(jj&&jj.result)localStorage.setItem('ltbMeCache',JSON.stringify({t:Date.now(),tok:tok,text:text}));}catch(e){}}).catch(function(){});}).catch(function(){});return Promise.resolve(new Response(mc.text,{status:200,headers:{'Content-Type':'application/json'}}));}}catch(e){}}p=innerFetch.apply(this,arguments);if(url.indexOf('/actions')!==-1&&act){p.then(function(res){try{res.clone().text().then(function(text){if(act==='getPublicPage'&&user)cache[String(user).toLowerCase()]={t:Date.now(),text:text};if(act==='me'){try{var jj2=JSON.parse(text);if(jj2&&jj2.result)localStorage.setItem('ltbMeCache',JSON.stringify({t:Date.now(),tok:(b&&b.args&&b.args.token)||'',text:text}));}catch(e){}}if(/^(create|update|delete|save|set|remove|upload|add|edit|change|toggle|reorder|move)/i.test(act)){cache={};try{localStorage.removeItem('ltbMeCache');}catch(e){}}}).catch(function(){});}catch(e){}}).catch(function(){});}return p;};document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('a,button'):null;if(t&&/View page/.test(t.textContent||'')){try{sessionStorage.setItem('ltbFromDash',String(Date.now()));}catch(err){}}},true);var st=document.createElement('style');st.textContent='.ltb-stats-line{min-height:1.5rem;display:flex;align-items:center;justify-content:center}@media(max-width:640px){.ltb-stats-line{min-height:2.75rem}}';(document.head||document.documentElement).appendChild(st);function tagLine(){var ps=document.querySelectorAll('p');for(var i=0;i<ps.length;i++){var tx=(ps[i].textContent||'').trim();if(tx.indexOf('Free ₹0/month')===0||tx.indexOf('creators ·')!==-1)ps[i].classList.add('ltb-stats-line');}}setInterval(tagLine,300);tagLine();window.addEventListener('pageshow',function(e){if(e.persisted){try{location.reload();}catch(err){}}});var hasTok=false;try{hasTok=!!localStorage.getItem('profile-bio-link-token')||document.cookie.indexOf('ltb_token=')!==-1;}catch(e){}if(hasTok&&(!location.hash||location.hash==='#/'||location.hash.indexOf('#/login')===0)){var ov=document.createElement('div');ov.id='ltb-wait';ov.textContent='Dashboard khul raha hai…';ov.setAttribute('style','position:fixed;inset:0;z-index:99999;background:#f6f4ef;color:#12352a;display:flex;align-items:center;justify-content:center;font:600 16px system-ui,sans-serif');var addOv=function(){if(document.body&&!document.getElementById('ltb-wait'))document.body.appendChild(ov);};if(document.body)addOv();else document.addEventListener('DOMContentLoaded',addOv);var ovT=setInterval(function(){var tx=document.body?document.body.innerText:'';if(tx.indexOf('Tumhare links')!==-1||tx.indexOf('Themes chuno')!==-1){ov.remove();clearInterval(ovT);}},150);setTimeout(function(){ov.remove();clearInterval(ovT);},6000);}document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('a,button'):null;if(!t)return;var tx=(t.textContent||'').trim();if(tx==='View page'||tx.indexOf('Page dekho')!==-1){var m=(document.body.innerText||'').match(/linktreebio\.onrender\.com\/([A-Za-z0-9_.-]+)/);var u=m?m[1]:'';if(u){e.preventDefault();e.stopPropagation();try{sessionStorage.setItem('ltbFromDash',String(Date.now()));}catch(err){}location.hash='#/u/'+u;}}},true);}catch(e){}})();
 })();
+/* Instant colour/theme preview + smooth scroll (2026-12-16): profile saves update the UI immediately, the real save runs in the background (queued, latest tap wins). */
+(function(){try{
+var inner=window.fetch;if(!inner||window.__ltbInstant)return;window.__ltbInstant=1;
+var busy=false,pending=null;
+function cacheObj(){try{var c=JSON.parse(localStorage.getItem('ltbMeCache')||'null');if(!c||!c.text)return null;var j=JSON.parse(c.text);return (j&&j.result&&j.result.profile)?{c:c,j:j}:null}catch(e){return null}}
+function sendReal(input,init,args,retry){
+ busy=true;
+ inner.call(window,input,init).then(function(res){
+  return res.clone().text().then(function(t){
+   var ok=false;try{var j=JSON.parse(t);ok=!!(j&&j.result&&j.result.profile)}catch(e){}
+   if(ok){setTimeout(function(){try{localStorage.setItem('ltbMeCache',JSON.stringify({t:Date.now(),tok:args.token||'',text:t}))}catch(e){}},80);busy=false;if(pending){var p=pending;pending=null;sendReal(p[0],p[1],p[2],0)}}
+   else if(!retry){setTimeout(function(){sendReal(input,init,args,1)},900)}
+   else{busy=false;if(pending){var p2=pending;pending=null;sendReal(p2[0],p2[1],p2[2],0)}}
+  })
+ }).catch(function(){if(!retry){setTimeout(function(){sendReal(input,init,args,1)},900)}else{busy=false;if(pending){var p3=pending;pending=null;sendReal(p3[0],p3[1],p3[2],0)}}});
+}
+window.fetch=function(input,init){
+ try{
+  var url=typeof input==='string'?input:(input&&input.url)||'';
+  if(url.indexOf('/actions')!==-1&&init&&typeof init.body==='string'){
+   var b=JSON.parse(init.body);
+   if(b&&b.action==='updateProfile'&&b.args){
+    var co=cacheObj();
+    if(co){
+     var prof={},src=co.j.result.profile,k;
+     for(k in src)prof[k]=src[k];
+     for(k in b.args){if(k!=='token')prof[k]=b.args[k]}
+     var result={profile:prof,links:co.j.result.links||[]};
+     if(co.j.result.user)result.user=co.j.result.user;
+     var text=JSON.stringify({result:result});
+     try{localStorage.setItem('ltbMeCache',JSON.stringify({t:Date.now(),tok:b.args.token||co.c.tok||'',text:text}))}catch(e){}
+     if(busy){pending=[input,init,b.args]}else{sendReal(input,init,b.args,0)}
+     return Promise.resolve(new Response(text,{status:200,headers:{'Content-Type':'application/json'}}));
+    }
+   }
+  }
+ }catch(e){}
+ return inner.apply(this,arguments);
+};
+var st2=null;
+window.addEventListener('scroll',function(){try{document.documentElement.classList.add('ltb-scrolling');clearTimeout(st2);st2=setTimeout(function(){document.documentElement.classList.remove('ltb-scrolling')},160)}catch(e){}},{passive:true});
+}catch(e){}})();
