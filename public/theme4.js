@@ -475,7 +475,7 @@ window.fetch=function(input,init){
     var base=readCache();
     var uname=(b.args&&b.args.username)||b.username||'';
     if(base&&base.profile&&uname&&base.profile.username===uname&&base.profile.isPublic!==false&&base.profile.public!==false&&base.profile.isPrivate!==true){
-     var pub={profile:base.profile,links:base.links||[]};
+     var pub={found:true,published:base.profile.published!==false,profile:base.profile,links:base.links||[]};
      var ptext=JSON.stringify({result:pub});
      inner.apply(self,args).then(function(res){try{res.clone().json().then(function(j){if(j&&j.result&&j.result.profile)writeCache(j.result)}).catch(function(){})}catch(e){}}).catch(function(){});
      return Promise.resolve(new Response(ptext,{status:200,headers:{'Content-Type':'application/json'}}));
