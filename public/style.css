@@ -71,3 +71,13 @@ section#themes button::after{top:calc(100% + 10px)!important;bottom:auto!importa
 
 
 
+/* Mini phone full preview fill (2026-12-16): theme fills whole screen, name below card */
+section#themes button iframe{height:850px!important}
+section#themes button::after{top:100%!important;margin-top:10px!important;color:#111827!important}
+section#themes button[data-ltb-theme="5"]::after{color:#111827!important}
+@media(max-width:640px){section#themes button iframe{height:880px!important}}
+
+
+
+
+
