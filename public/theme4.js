@@ -357,7 +357,7 @@
         childList: true, subtree: true, characterData: true
       });
     } catch (e) {}
-    setInterval(scan, 1200); setInterval(t4LayoutFix, 700); t4LayoutFix();
+    setInterval(scan, 3000); setInterval(t4LayoutFix, 2500); t4LayoutFix();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start);
@@ -435,4 +435,57 @@ window.fetch=function(input,init){
 };
 var st2=null;
 window.addEventListener('scroll',function(){try{document.documentElement.classList.add('ltb-scrolling');clearTimeout(st2);st2=setTimeout(function(){document.documentElement.classList.remove('ltb-scrolling')},160)}catch(e){}},{passive:true});
+}catch(e){}})();
+
+/* Speed v2 (2026-12-16): first tap and first View page instant too. Persistent profile cache (never cleared by save responses) feeds optimistic saves and instant public-page data; real requests still run in the background. Keep-alive ping while the tab is open so the free server does not sleep mid-session. */
+(function(){try{
+var inner=window.fetch;if(!inner||window.__ltbSpeed2)return;window.__ltbSpeed2=1;
+function readCache(){
+ try{var p=JSON.parse(localStorage.getItem('ltbProfileCache')||'null');if(p&&p.profile)return p}catch(e){}
+ try{var c=JSON.parse(localStorage.getItem('ltbMeCache')||'null');if(c&&c.text){var j=JSON.parse(c.text);if(j&&j.result&&j.result.profile)return{profile:j.result.profile,links:j.result.links||[],user:j.result.user||null}}}catch(e){}
+ return null;
+}
+function writeCache(result){
+ try{if(result&&result.profile)localStorage.setItem('ltbProfileCache',JSON.stringify({t:Date.now(),profile:result.profile,links:result.links||[],user:result.user||null}))}catch(e){}
+}
+function merged(args){
+ var base=readCache();if(!base)return null;
+ var prof={},k;for(k in base.profile)prof[k]=base.profile[k];
+ for(k in args){if(k!=='token')prof[k]=args[k]}
+ var result={profile:prof,links:base.links||[]};if(base.user)result.user=base.user;
+ return result;
+}
+window.fetch=function(input,init){
+ var self=this,args=arguments;
+ try{
+  var url=typeof input==='string'?input:(input&&input.url)||'';
+  if(url.indexOf('/actions')!==-1&&init&&typeof init.body==='string'){
+   var b=JSON.parse(init.body);
+   if(b&&b.action==='updateProfile'&&b.args){
+    var result=merged(b.args);
+    if(result){
+     writeCache(result);
+     var text=JSON.stringify({result:result});
+     try{localStorage.setItem('ltbMeCache',JSON.stringify({t:Date.now(),tok:b.args.token||'',text:text}))}catch(e){}
+     inner.apply(self,args).then(function(res){try{res.clone().json().then(function(j){if(j&&j.result&&j.result.profile){writeCache(j.result);try{localStorage.setItem('ltbMeCache',JSON.stringify({t:Date.now(),tok:b.args.token||'',text:JSON.stringify(j)}))}catch(e){}}}).catch(function(){})}catch(e){}}).catch(function(){});
+     return Promise.resolve(new Response(text,{status:200,headers:{'Content-Type':'application/json'}}));
+    }
+   }
+   if(b&&b.action==='getPublicPage'){
+    var base=readCache();
+    var uname=(b.args&&b.args.username)||b.username||'';
+    if(base&&base.profile&&uname&&base.profile.username===uname&&base.profile.isPublic!==false&&base.profile.public!==false&&base.profile.isPrivate!==true){
+     var pub={profile:base.profile,links:base.links||[]};
+     var ptext=JSON.stringify({result:pub});
+     inner.apply(self,args).then(function(res){try{res.clone().json().then(function(j){if(j&&j.result&&j.result.profile)writeCache(j.result)}).catch(function(){})}catch(e){}}).catch(function(){});
+     return Promise.resolve(new Response(ptext,{status:200,headers:{'Content-Type':'application/json'}}));
+    }
+   }
+  }
+ }catch(e){}
+ var p=inner.apply(self,args);
+ try{p.then(function(res){try{res.clone().json().then(function(j){if(j&&j.result&&j.result.profile)writeCache(j.result)}).catch(function(){})}catch(e){}}).catch(function(){})}catch(e){}
+ return p;
+};
+try{setInterval(function(){if(document.visibilityState==='visible'){inner.call(window,'/robots.txt',{cache:'no-store'}).catch(function(){})}},240000)}catch(e){}
 }catch(e){}})();
