@@ -15,9 +15,9 @@
   var OVERLAY_CLASS = 'ltb-theme4-preview';
 
   var css = [
-    '.ltb-theme4-phone{position:relative!important}',
+    '.ltb-theme4-phone{position:relative!important;animation:none!important;transform:none!important;isolation:isolate;contain:layout paint}',
     '.ltb-theme4-preview{position:absolute;inset:0;z-index:20;overflow:hidden;border-radius:1.85rem;background:#ecfdf5}',
-    '.ltb-theme4-preview iframe{position:absolute;left:0;top:0;width:200%;height:200%;border:0;display:block;transform:scale(.5);transform-origin:0 0;background:#ecfdf5}'
+    '.ltb-theme4-preview iframe{position:absolute;left:0;top:0;width:200%;height:200%;border:0;display:block;transform:scale(.5) translateZ(0);transform-origin:0 0;background:#ecfdf5;backface-visibility:hidden;will-change:transform}'
   ].join('\n');
 
   function ensureStyle() {
