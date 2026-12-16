@@ -1644,3 +1644,6 @@ const server = http.createServer(async (req, res) => {
   return sendJson(res, 404, { error: 'Page nahi mila' });
 });
 server.listen(PORT, () => console.log(`Link Tree Bio server on port ${PORT} (owner: ${OWNER})`));
+
+/* Live env Razorpay key takes priority over saved test settings. */
+async function razorpayKeys(){const envId=process.env.RAZORPAY_KEY_ID,envSecret=process.env.RAZORPAY_KEY_SECRET;if(envId&&envSecret&&envId.startsWith('rzp_live_'))return{keyId:envId,keySecret:envSecret};const saved=await getSetting('payment_settings');if(saved&&saved.keyId&&saved.keySecret)return saved;if(envId&&envSecret)return{keyId:envId,keySecret:envSecret};return null;}
