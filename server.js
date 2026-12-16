@@ -1567,7 +1567,7 @@ function serveFile(req, res, file) {
   const ext = path.extname(file).toLowerCase();
   res.writeHead(200, {
     'Content-Type': MIME[ext] || 'application/octet-stream',
-    'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600',
+    'Cache-Control': ext === '.html' ? 'no-store, no-cache, must-revalidate' : 'public, max-age=3600',
   });
   if (req.method === 'HEAD') return res.end();
   fs.createReadStream(file).pipe(res);
