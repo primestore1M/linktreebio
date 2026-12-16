@@ -134,3 +134,7 @@ section#themes button::after{position:absolute!important;left:16px!important;rig
 section#themes button[data-ltb-theme="4"]::after{content:"Theme 4 · Emerald Peacock\A Safed-hara mor-pankh theme"!important}
 section#themes button[data-ltb-theme="5"]::after{content:"Theme 5 · Diamond Prism\A Crystal diamond prism theme"!important;color:#ffffff!important}
 @media(max-width:640px){section#themes button{height:330px!important;min-height:330px!important}section#themes button>span,section#themes button>div{width:112px!important;height:200px!important;margin-left:-56px!important;top:14px!important}section#themes button iframe{transform:scale(.28)!important;top:-22px!important}section#themes button::after{font-size:13px!important;left:12px!important;bottom:12px!important}}
+
+/* Theme 5 landing preview fills to bottom, no black strip */
+section#themes button[data-ltb-theme="5"]>span,section#themes button[data-ltb-theme="5"]>div{background:linear-gradient(180deg,#a855f7,#ec4899)!important}
+section#themes button[data-ltb-theme="5"] iframe{height:980px!important}
