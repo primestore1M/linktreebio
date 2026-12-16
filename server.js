@@ -1647,3 +1647,6 @@ server.listen(PORT, () => console.log(`Link Tree Bio server on port ${PORT} (own
 
 /* Live env Razorpay key takes priority over saved test settings. */
 async function razorpayKeys(){const envId=process.env.RAZORPAY_KEY_ID,envSecret=process.env.RAZORPAY_KEY_SECRET;if(envId&&envSecret&&envId.startsWith('rzp_live_'))return{keyId:envId,keySecret:envSecret};const saved=await getSetting('payment_settings');if(saved&&saved.keyId&&saved.keySecret)return saved;if(envId&&envSecret)return{keyId:envId,keySecret:envSecret};return null;}
+
+/* Synchronous live env Razorpay keys (callers are sync). */
+function razorpayKeys(){const envId=process.env.RAZORPAY_KEY_ID,envSecret=process.env.RAZORPAY_KEY_SECRET;if(envId&&envSecret&&envId.startsWith('rzp_live_'))return{keyId:envId.trim(),keySecret:envSecret.trim()};const saved=storedRazorpayKeys();if(saved&&saved.keyId&&saved.keySecret)return saved;if(envId&&envSecret)return{keyId:envId.trim(),keySecret:envSecret.trim()};return null;}
