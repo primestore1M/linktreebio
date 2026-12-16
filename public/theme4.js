@@ -538,3 +538,6 @@ try{setInterval(function(){if(document.visibilityState==='visible'){inner.call(w
 
 /* Space between free line and Button chuno heading. */
 (function(){try{function fix(){try{var els=document.querySelectorAll('main h2,main div,main span,main p');for(var i=0;i<els.length;i++){var el=els[i],t=(el.innerText||'').trim();if(t==='Button chuno'){el.style.setProperty('margin-top','26px','important');el.style.setProperty('line-height','1.3','important')}if(t.indexOf('Free buttons')===0&&t.indexOf('har plan')!==-1&&t.length<90){el.style.setProperty('margin-bottom','6px','important');el.style.setProperty('line-height','1.4','important')}}}catch(e){}}fix();setInterval(fix,300)}catch(e){}})();
+
+/* Themes region full width on phone. */
+(function(){try{function fix(){try{var btns=document.querySelectorAll('main button');for(var i=0;i<btns.length;i++){if((btns[i].getAttribute('aria-label')||'')==='Gol button lagao'){var par=btns[i].parentElement;if(par){par.style.setProperty('width','100%','important');par.style.setProperty('box-sizing','border-box','important');par.style.setProperty('flex','0 0 100%','important')}}}}catch(e){}}fix();setInterval(fix,300)}catch(e){}})();
