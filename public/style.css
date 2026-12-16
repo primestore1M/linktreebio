@@ -25,3 +25,10 @@ section#themes button iframe{transform:scale(1.18)!important;top:-118px!importan
 
 section#themes button iframe{transform:scale(.92)!important;top:-46px!important;left:-14px!important}
 
+/* Landing Emerald card small again (2026-12-16): original small size, preview fully visible inside, badge/name kept. */
+section#themes .grid{grid-template-columns:min(270px,100%)!important}
+section#themes button{min-height:330px;padding:10px!important}
+section#themes button>div{height:232px!important}
+section#themes button iframe{transform:scale(.68)!important;top:-34px!important;left:-20px!important}
+section#themes button::after{font-size:14px;bottom:12px;line-height:1.45}
+@media(max-width:640px){section#themes button{min-height:320px}section#themes button>div{height:224px!important}}
