@@ -489,3 +489,6 @@ window.fetch=function(input,init){
 };
 try{setInterval(function(){if(document.visibilityState==='visible'){inner.call(window,'/robots.txt',{cache:'no-store'}).catch(function(){})}},240000)}catch(e){}
 }catch(e){}})();
+
+/* Theme card signup Back fix: card tap opens signup without a history entry, so Back was stuck. Add one and return to #themes on popstate. */
+(function(){try{var pending=false;document.addEventListener('click',function(e){try{var b=e.target&&e.target.closest?e.target.closest('section#themes button'):null;if(b&&!localStorage.getItem('profile-bio-link-token')){pending=true;setTimeout(function(){try{history.pushState({ltbThemeSignup:1},'',location.pathname+'#/signup')}catch(x){}},60)}}catch(x){}},true);window.addEventListener('popstate',function(){try{if(pending&&/Join Link Tree Bio/.test(document.body.innerText||'')){pending=false;var logo=document.querySelector('button[aria-label="Link Tree Bio home"]');if(logo)logo.click();setTimeout(function(){try{location.hash='#themes';var s=document.getElementById('themes');if(s)s.scrollIntoView()}catch(x){}},120)}}catch(x){}},true)}catch(e){}})();
