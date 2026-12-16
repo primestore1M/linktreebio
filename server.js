@@ -1650,3 +1650,10 @@ async function razorpayKeys(){const envId=process.env.RAZORPAY_KEY_ID,envSecret=
 
 /* Synchronous live env Razorpay keys (callers are sync). */
 function razorpayKeys(){const envId=process.env.RAZORPAY_KEY_ID,envSecret=process.env.RAZORPAY_KEY_SECRET;if(envId&&envSecret&&envId.startsWith('rzp_live_'))return{keyId:envId.trim(),keySecret:envSecret.trim()};const saved=storedRazorpayKeys();if(saved&&saved.keyId&&saved.keySecret)return saved;if(envId&&envSecret)return{keyId:envId.trim(),keySecret:envSecret.trim()};return null;}
+
+/* Simple Theme gallery background photo. */
+addCol('users','bg_image_data_url','TEXT');
+Actions.setBackgroundImage=async(args)=>{const user=await authUser(args&&args.token);if(!user)throw new Error('Pehle login karo');const img=args&&args.image;if(typeof img!=='string'||!/^data:image\/(jpeg|png|webp);base64,/.test(img))throw new Error('Photo sahi nahi hai');if(img.length>2500000)throw new Error('Photo bahut badi hai');await run('UPDATE users SET bg_image_data_url=?,updated_at=? WHERE id=?',[img,now(),user.id]);return{ok:true,bgImageUrl:img};};
+Actions.removeBackgroundImage=async(args)=>{const user=await authUser(args&&args.token);if(!user)throw new Error('Pehle login karo');await run('UPDATE users SET bg_image_data_url=NULL,updated_at=? WHERE id=?',[now(),user.id]);return{ok:true};};
+const _bgGetPublic=Actions.getPublicPage;Actions.getPublicPage=async(args,req)=>{const r=await _bgGetPublic(args,req);try{if(r&&r.profile&&r.profile.username){const row=await get('SELECT bg_image_data_url FROM users WHERE lower(username)=lower(?)',[r.profile.username]);if(row)r.profile.bgImageUrl=row.bg_image_data_url||null;}}catch(e){}return r;};
+const _bgMe=Actions.me;Actions.me=async(args,req)=>{const r=await _bgMe(args,req);try{if(r&&r.profile&&r.profile.username){const row=await get('SELECT bg_image_data_url FROM users WHERE lower(username)=lower(?)',[r.profile.username]);if(row)r.profile.bgImageUrl=row.bg_image_data_url||null;}}catch(e){}return r;};
