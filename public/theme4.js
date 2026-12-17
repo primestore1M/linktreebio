@@ -405,10 +405,10 @@ function sendReal(input,init,args,retry){
   return res.clone().text().then(function(t){
    var ok=false;try{var j=JSON.parse(t);ok=!!(j&&j.result&&j.result.profile)}catch(e){}
    if(ok){setTimeout(function(){try{localStorage.setItem('ltbMeCache',JSON.stringify({t:Date.now(),tok:args.token||'',text:t}))}catch(e){}},80);busy=false;if(pending){var p=pending;pending=null;sendReal(p[0],p[1],p[2],0)}}
-   else if(!retry){setTimeout(function(){sendReal(input,init,args,1)},900)}
+   else if(!retry){setTimeout(function(){sendReal(input,init,args,1)},3000)}
    else{busy=false;if(pending){var p2=pending;pending=null;sendReal(p2[0],p2[1],p2[2],0)}}
   })
- }).catch(function(){if(!retry){setTimeout(function(){sendReal(input,init,args,1)},900)}else{busy=false;if(pending){var p3=pending;pending=null;sendReal(p3[0],p3[1],p3[2],0)}}});
+ }).catch(function(){if(!retry){setTimeout(function(){sendReal(input,init,args,1)},3000)}else{busy=false;if(pending){var p3=pending;pending=null;sendReal(p3[0],p3[1],p3[2],0)}}});
 }
 window.fetch=function(input,init){
  try{
