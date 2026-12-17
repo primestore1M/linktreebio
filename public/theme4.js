@@ -354,7 +354,7 @@
     scan();
     try {
       new MutationObserver(schedule).observe(document.body, {
-        childList: true, subtree: true, characterData: true
+        childList: true, subtree: true, characterData: false
       });
     } catch (e) {}
     setInterval(scan, 3000); setInterval(t4LayoutFix, 2500); t4LayoutFix();
